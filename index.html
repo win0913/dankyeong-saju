@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4A1228" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>단경작명연구소 · 정통 사주 · 타로 · 작명/개명 상담 예약</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-app: #F8F4F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #FCF8F5;
+      --burgundy-900: #7A2044;
+      --burgundy-800: #9B2C58;
+      --burgundy-700: #B83B6B;
+      --gold-600: #9C7228;
+      --gold-500: #B68D40;
+      --gold-300: #E8CF96;
+      --royal-purple: #9B2C58;
+      --pink-accent: #B83B6B;
+      --pink-soft: #FCEEF4;
+      --mint-pwa: #20C997;
+      --cyan-progress: #3BC9DB;
+      --text-main: #1F191C;
+      --text-sub: #665B60;
+      --border-soft: #E8E0D5;
+      --shadow-card: 0 8px 24px rgba(155, 44, 88, 0.12);
+    }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: #9B2C58;
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .serif { font-family: 'Noto Serif KR', serif; }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      position: relative;
+      padding-bottom: 84px;
+      box-shadow: none;
+    }
+
+    .live-ticker {
+      background: #E6F4EA;
+      color: #137333;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #CEEAD6;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1E8E3E;
+      margin-right: 6px;
+      animation: pulseDot 1.5s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .store-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--burgundy-800);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      background: var(--burgundy-800);
+      color: #FBE9C4;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-header-check {
+      background: #FDF3F7;
+      color: var(--burgundy-800);
+      border: 1.5px solid var(--burgundy-800);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .reels-director-hero {
+      margin: 12px 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #B83B6B 0%, #9B2C58 55%, #822248 100%);
+      color: #FFFFFF;
+      padding: 15px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(155, 44, 88, 0.28);
+      cursor: pointer;
+      border: 1.5px solid rgba(246, 216, 143, 0.65);
+      transition: transform 0.16s ease;
+    }
+    .reels-director-hero:active { transform: scale(0.985); }
+    .reels-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+    }
+    .reels-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(246, 216, 143, 0.18);
+      border: 1px solid rgba(246, 216, 143, 0.45);
+      color: #F6D88F;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: -0.03em;
+    }
+    .reels-director-flex {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .director-photo-frame {
+      width: 94px;
+      height: 116px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #F6D88F;
+      background: linear-gradient(180deg, #B83B6B 0%, #9B2C58 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+    .director-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .director-photo-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(20, 8, 18, 0.86);
+      color: #FBE9C4;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 4px;
+      white-space: nowrap;
+    }
+    .director-copy-box { flex: 1; min-width: 0; word-break: keep-all; }
+    .director-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .director-sub {
+      font-size: 11.8px;
+      color: #EAD8DF;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .director-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #F6D88F 0%, #D4A44C 100%);
+      color: #1D0B12;
+      font-size: 11.2px;
+      font-weight: 900;
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .cat-grid-wrap { padding: 4px 14px 10px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cat-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cat-item.active {
+      border-color: var(--burgundy-800);
+      background: #FDF3F7;
+    }
+    .cat-icon-circle { font-size: 18px; }
+    .cat-label { font-size: 11.5px; font-weight: 800; color: var(--text-main); }
+
+    .pwa-floating-pill {
+      position: fixed;
+      right: 16px;
+      bottom: 82px;
+      z-index: 45;
+      background: linear-gradient(135deg, #20C997, #0CA678);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(12, 166, 120, 0.35);
+      cursor: pointer;
+    }
+
+    .section-head {
+      padding: 4px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-head h2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+    .product-list {
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .product-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .product-card:hover { border-color: var(--gold-500); }
+    .prod-thumb {
+      width: 84px;
+      height: 96px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(180deg, #B83B6B 0%, #9B2C58 100%);
+    }
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prod-thumb-badge {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 5px;
+      background: rgba(20, 10, 15, 0.85);
+      color: #FBE9C4;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 4px;
+      border-radius: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .prod-info { flex: 1; min-width: 0; word-break: keep-all; }
+    .prod-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.38;
+      word-break: keep-all;
+      letter-spacing: -0.03em;
+    }
+    .prod-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .prod-rating {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--burgundy-800);
+      margin-bottom: 6px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .prod-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .prod-discount {
+      color: #E03131;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .prod-price {
+      color: var(--text-main);
+      font-size: 15.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .prod-orig {
+      color: #999195;
+      font-size: 11.5px;
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    .detail-hero {
+      margin: 12px 14px;
+      background: linear-gradient(135deg, #B83B6B 0%, #9B2C58 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+    .detail-hero-text { flex: 1; min-width: 0; }
+    .detail-mentor-tag {
+      display: inline-block;
+      background: rgba(246, 216, 143, 0.18);
+      color: #F6D88F;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .detail-title { font-size: 16.5px; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+    .detail-bullets { list-style: none; font-size: 11.5px; color: #F5E6EC; line-height: 1.55; }
+    .detail-mentor-photo {
+      width: 86px;
+      height: 106px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #F6D88F;
+    }
+    .detail-mentor-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .laurel-showcase {
+      margin: 0 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .laurel-badge {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 7px;
+      text-align: center;
+    }
+    .laurel-big { font-size: 11.5px; font-weight: 900; color: var(--burgundy-800); margin-bottom: 3px; }
+    .laurel-small { font-size: 10px; color: var(--text-sub); line-height: 1.35; }
+
+    .input-card {
+      margin: 0 14px 16px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-group { margin-bottom: 13px; }
+    .field-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+    .field-hint { font-weight: 500; color: var(--text-sub); font-size: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr; gap: 7px; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #DFD6CA;
+      font-size: 13px;
+      font-family: inherit;
+      background: #FFFDFB;
+      color: var(--text-main);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--burgundy-800); }
+
+    .seg-group { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1;
+      border: 1.5px solid #DFD6CA;
+      background: #FAF6F2;
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .seg-btn input { display: none; }
+    .seg-btn.active {
+      background: var(--burgundy-800);
+      border-color: var(--burgundy-800);
+      color: #FFFFFF;
+    }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .astro-box {
+      background: #FDF5F8;
+      border: 1px solid #F2CEDC;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 13px;
+    }
+    .astro-live { font-size: 12px; color: var(--text-sub); margin-top: 4px; font-weight: 600; }
+
+    .btn-primary-gradient {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #B83B6B 0%, #822248 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(155, 44, 88, 0.25);
+    }
+
+    .preview-lock-screen {
+      margin-top: 16px;
+      background: #1B1217;
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 13px;
+    }
+    .gold-gauge-wrap { display: flex; flex-direction: column; align-items: center; margin: 14px 0; }
+    .gold-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+    }
+    .gold-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1B1217;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gold-pct { font-size: 22px; font-weight: 900; color: #F6D88F; }
+    .gold-ring-label { font-size: 10px; color: #E8CF96; font-weight: 700; }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+    .pillar-col { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 4px; text-align: center; }
+    .pillar-head { font-size: 10.5px; color: #E8CF96; font-weight: 800; margin-bottom: 4px; }
+    .pillar-ten { font-size: 10px; color: #D4C5CC; margin: 3px 0; }
+    .pillar-char { border-radius: 8px; padding: 5px 2px; margin: 2px 0; font-weight: 900; }
+    .pillar-char .hj { display: block; font-size: 15px; line-height: 1.15; }
+    .pillar-char .kr { display: block; font-size: 10.5px; }
+    .el-wood { background: #2B8A3E; color: #FFFFFF; }
+    .el-fire { background: #E03131; color: #FFFFFF; }
+    .el-earth { background: #D97706; color: #FFFFFF; }
+    .el-metal { background: #F1F3F5; color: #1F191C; }
+    .el-water { background: #1971C2; color: #FFFFFF; }
+
+    .free-fortune-box { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .free-fortune-item { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 11px; }
+    .free-fortune-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #F6D88F; margin-bottom: 4px; }
+    .free-fortune-text { font-size: 12.2px; line-height: 1.62; color: #F8F0F4; }
+
+    .blur-lock-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #F4EFE8;
+      color: #1F191C;
+      padding: 20px 14px;
+      margin-top: 12px;
+      min-height: 185px;
+    }
+    .blur-dummy-text {
+      filter: blur(5px);
+      user-select: none;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #2B2125;
+    }
+    .lock-overlay-box {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 11, 13, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+    .lock-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #F6D88F;
+      background: rgba(246, 216, 143, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .lock-msg {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.48;
+      color: #FFFFFF;
+      margin-bottom: 11px;
+    }
+    .lock-msg em { font-style: normal; color: #F6D88F; }
+    .btn-lock-consult-cta {
+      background: linear-gradient(135deg, #F6D88F 0%, #D4A44C 100%);
+      color: #1D0B12;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(246, 216, 143, 0.35);
+    }
+
+    .sticky-bottom-cta {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      z-index: 50;
+      background: #141012;
+      border-top: 1px solid rgba(232, 207, 150, 0.25);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-free-preview-mini {
+      background: #2B2226;
+      color: #F6D88F;
+      border: 1px solid rgba(246, 216, 143, 0.35);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-go-checkout {
+      flex: 1;
+      background: linear-gradient(135deg, #F6D88F 0%, #D4A44C 100%);
+      color: #1D0B12;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(246, 216, 143, 0.3);
+    }
+
+    .checkout-dark-card {
+      margin: 14px;
+      background: #19181A;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 15px;
+      box-shadow: var(--shadow-card);
+    }
+    .checkout-dark-card input[type="text"],
+    .checkout-dark-card input[type="email"],
+    .checkout-dark-card input[type="tel"] {
+      background: #252427;
+      border-color: #3D3B40;
+      color: #FFFFFF;
+    }
+    .checkout-dark-card input:focus {
+      border-color: #3BC9DB;
+      background: #2B2A2E;
+    }
+    .phone-3grid { display: grid; grid-template-columns: 0.85fr 1fr 1fr; gap: 7px; }
+    .price-summary-box {
+      border-top: 1px solid #323036;
+      border-bottom: 1px solid #323036;
+      padding: 14px 0;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .discount-pill {
+      background: rgba(59, 201, 219, 0.16);
+      color: #3BC9DB;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+    .bank-white-card {
+      background: #FFFFFF;
+      color: #1F191C;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 13px;
+    }
+    .btn-mini {
+      background: #F4EFE8;
+      color: #1F191C;
+      border: 1px solid #D8C7B0;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-gold-sm {
+      background: linear-gradient(135deg, #F6D88F 0%, #D4A44C 100%);
+      color: #1D0B12;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-outline-gold-sm {
+      background: transparent;
+      color: #F6D88F;
+      border: 1px solid rgba(246, 216, 143, 0.5);
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-drawer {
+      margin: 16px 14px;
+      background: #24131B;
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .admin-drawer summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #F6D88F;
+      margin-bottom: 10px;
+    }
+    .admin-copy-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11.5px;
+    }
+    .admin-preview-box { margin-top: 10px; }
+    .admin-preview-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #FBE9C4; margin-bottom: 6px; }
+    .admin-preview-text { width: 100%; min-height: 92px; background: #160B10; color: #FFFFFF; border: 1px solid rgba(246,216,143,0.3); border-radius: 10px; padding: 8px; font-size: 11.5px; }
+
+    .analyzing-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #0B0B0C;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .shrine-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #E03131;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(224, 49, 49, 0.45);
+    }
+    .progress-bar-track {
+      width: 100%;
+      max-width: 280px;
+      height: 7px;
+      border-radius: 999px;
+      background: #2C2C30;
+      overflow: hidden;
+      margin: 18px 0 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 17%;
+      background: #3BC9DB;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .story-toc-hero {
+      background: linear-gradient(180deg, #F6EFE6 0%, #EDE1D2 100%);
+      padding: 18px 15px 16px;
+      border-bottom: 1px solid #DFD1BE;
+    }
+    .toc-flex { display: flex; align-items: center; gap: 12px; }
+    .toc-mentor-avatar {
+      width: 104px;
+      height: 132px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #D8C3A5;
+      background: linear-gradient(180deg, #B83B6B 0%, #9B2C58 100%);
+    }
+    .toc-mentor-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .toc-list {
+      flex: 1;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2B2125;
+      line-height: 1.75;
+    }
+    .toc-list li { cursor: pointer; border-bottom: 1px dashed rgba(43, 33, 37, 0.14); padding: 2px 0; }
+    .toc-list li:hover { color: var(--burgundy-700); }
+
+    .delivery-action-bar {
+      margin: 14px;
+      background: #24131B;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .btn-deliver {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-kakao { background: #FEE500; color: #191919; }
+    .btn-pdf { background: #FFFFFF; color: var(--burgundy-900); }
+    .btn-email { background: #3B5BDB; color: #FFFFFF; }
+
+    .chapter-card {
+      margin: 12px 14px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 15px;
+      box-shadow: var(--shadow-card);
+    }
+    .chapter-title { font-size: 17px; font-weight: 900; color: var(--burgundy-800); margin-bottom: 10px; }
+    .chapter-illust {
+      background: linear-gradient(135deg, #FDF6EC 0%, #F3E5D2 100%);
+      border: 1px solid #E6D5BE;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .chapter-body { font-size: 13.5px; line-height: 1.75; color: #2B2125; word-break: keep-all; }
+
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: rgba(25, 16, 20, 0.94);
+      color: #FBE9C4;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body, .mobile-shell { background: #FFFFFF !important; max-width: 100% !important; box-shadow: none !important; }
+    }
+
+    .booking-receipt-card {
+      margin: 14px;
+      background: linear-gradient(135deg, #B83B6B 0%, #822248 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 16px;
+      border: 1.5px solid rgba(246, 216, 143, 0.55);
+      box-shadow: var(--shadow-card);
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+    .receipt-row:last-child { border-bottom: none; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell" id="appShell">
+    <div class="live-ticker no-print">
+      <div style="width:100%;"><span class="live-dot"></span><span id="livePurchaseText">단경작명연구소 · 정통 명리·타로·작명 1:1 사전예약제 운영 중</span></div>
+    </div>
+
+    <header class="store-header no-print">
+      <div class="brand-logo" id="btnGoHomeLogo">
+        <span style="white:nowrap;">🏛️ 단경작명연구소</span>
+        <span class="brand-badge">정통 명리·타로·작명</span>
+      </div>
+      <button type="button" class="btn-header-check" id="btnOpenCheckModalTop">예약확인</button>
+    </header>
+
+    <!-- VIEW 1: 메인 -->
+    <main id="viewHome">
+      <div class="reels-director-hero" id="reelsDirectorCard">
+        <div class="reels-hero-top">
+          <span class="reels-live-badge">▶ REELS · THREADS 공식 상담 예약관</span>
+          <span style="font-size:10px; color:#FBE9C4; font-weight:800; white-space:nowrap; letter-spacing:-0.03em;">1:1 정밀 감정 · 사전예약제</span>
+        </div>
+        <div class="reels-director-flex">
+          <div class="director-photo-frame">
+            <img id="homeDirectorImg" src="릴스용사진.jpg" alt="단경작명연구소 원장 프로필" />
+            <span class="director-photo-label">단경 원장</span>
+          </div>
+          <div class="director-copy-box">
+            <div class="director-title serif">단경작명연구소<br/>사주 · 타로 · 정통 작명</div>
+            <div class="director-sub">
+              사주팔자의 큰 흐름부터 타로의 속마음, 평생 복을 부르는 이름까지 단경 원장이 직접 명쾌한 해답을 드립니다.
+            </div>
+            <div class="director-cta-btn">내 운세 흐름 확인 &amp; 상담 예약 ▶</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="cat-grid-wrap" aria-label="상담 분야 선택">
+        <div class="cat-grid" id="categoryGrid">
+          <button type="button" class="cat-item active" data-cat="all">
+            <span class="cat-icon-circle">🏛️</span>
+            <span class="cat-label">전체상담</span>
+          </button>
+          <button type="button" class="cat-item" data-cat="saju">
+            <span class="cat-icon-circle">📜</span>
+            <span class="cat-label">정통사주</span>
+          </button>
+          <button type="button" class="cat-item" data-cat="tarot">
+            <span class="cat-icon-circle">🔮</span>
+            <span class="cat-label">심층타로</span>
+          </button>
+          <button type="button" class="cat-item" data-cat="naming">
+            <span class="cat-icon-circle">✍️</span>
+            <span class="cat-label">작명·개명</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2 id="listSectionTitle">단경작명연구소 1:1 상담 &amp; 감정 예약</h2>
+        <span id="btnOpenCheckModalSub" style="font-size:11.5px; color:var(--burgundy-800); font-weight:800; cursor:pointer; text-decoration:underline;">실시간 예약확인</span>
+      </div>
+      <div class="product-list" id="productListContainer"></div>
+
+      <details class="admin-drawer hidden" id="adminSecretDrawer" open>
+        <summary>
+          <span>📋 운영자 전용 · 릴스·스레드·인스타 프로필 복사</span>
+          <button type="button" class="btn-outline-gold-sm" id="btnHideAdminDrawer" style="padding:3px 8px; font-size:10.5px;">숨기기 ✕</button>
+        </summary>
+        <div class="admin-copy-item">
+          <span>① 릴스·숏츠 캡션 + 댓글 트리거</span>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn-outline-gold-sm" data-preview-type="reels">미리보기</button>
+            <button type="button" class="btn-gold-sm" data-copy-type="reels">복사</button>
+          </div>
+        </div>
+        <div class="admin-copy-item">
+          <span>② 스레드 게시물 + 상담 예약 링크</span>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn-outline-gold-sm" data-preview-type="threads">미리보기</button>
+            <button type="button" class="btn-gold-sm" data-copy-type="threads">복사</button>
+          </div>
+        </div>
+        <div class="admin-copy-item">
+          <span>③ 인스타 프로필 소개(바이오) + 링크</span>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn-outline-gold-sm" data-preview-type="bio">미리보기</button>
+            <button type="button" class="btn-gold-sm" data-copy-type="bio">복사</button>
+          </div>
+        </div>
+
+        <div class="admin-preview-box">
+          <div class="admin-preview-head">
+            <span id="adminPreviewLabel">👁️ 미리보기: ② 스레드 게시물 + 상담 예약 링크</span>
+            <button type="button" class="btn-gold-sm" id="btnCopyPreviewBox">이 문구 복사</button>
+          </div>
+          <textarea id="adminPreviewTextarea" class="admin-preview-text" aria-label="홍보 문구 미리보기 및 편집"></textarea>
+        </div>
+      </details>
+    </main>
+
+    <!-- VIEW 2: 상세 + 사주 원국 미리보기 -->
+    <section id="viewDetail" class="hidden">
+      <div class="detail-hero">
+        <div class="detail-hero-text">
+          <span class="detail-mentor-tag" id="detMentorBadge">단경작명연구소 · 1:1 정밀 상담</span>
+          <h1 class="detail-title serif" id="detProductTitle">사주 · 타로 · 작명<br/>1:1 심층 종합 상담</h1>
+          <ul class="detail-bullets" id="detBullets">
+            <li>• 막힌 운의 흐름을 뚫는 정통 사주팔자 핵심 감명</li>
+            <li>• 상대방 속마음과 선택의 기로를 짚는 심층 타로 리딩</li>
+            <li>• 부족한 기운을 채워 복을 부르는 정통 성명학 풀이</li>
+          </ul>
+        </div>
+        <div class="detail-mentor-photo">
+          <img id="detMentorImg" src="릴스용사진.jpg" alt="단경작명연구소 원장" />
+        </div>
+      </div>
+
+      <div class="laurel-showcase">
+        <div class="laurel-badge">
+          <div class="laurel-big" id="laurel1Big">정통 명리·성명학</div>
+          <div class="laurel-small" id="laurel1Sub">타고난 사주 원국과 이름 기운의 정밀 조화</div>
+        </div>
+        <div class="laurel-badge">
+          <div class="laurel-big" id="laurel2Big">사주 × 타로 입체풀이</div>
+          <div class="laurel-small" id="laurel2Sub">큰 운의 흐름(사주)과 단기 선택(타로) 동시 해법</div>
+        </div>
+        <div class="laurel-badge">
+          <div class="laurel-big" id="laurel3Big">1:1 책임 예약 상담</div>
+          <div class="laurel-small" id="laurel3Sub">전화 · 카카오 페이스톡 / 보이스톡 / PDF 파일전달 · 방문상담 중 선택</div>
+        </div>
+      </div>
+
+      <div class="input-card" id="sajuInputCard">
+        <form id="sajuInputForm">
+          <div class="form-group grid-2">
+            <div>
+              <label class="field-label" for="userName">의뢰인 성함</label>
+              <input type="text" id="userName" value="" placeholder="성함 입력 (예: 홍길동)" />
+            </div>
+            <div>
+              <span class="field-label">성별</span>
+              <div class="seg-group" id="genderGroup">
+                <label class="seg-btn"><input type="radio" name="gender" value="F" />여성</label>
+                <label class="seg-btn"><input type="radio" name="gender" value="M" />남성</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">달력 기준</span>
+            <div class="seg-group" id="calGroup">
+              <label class="seg-btn active"><input type="radio" name="calendarType" value="solar" checked />양력</label>
+              <label class="seg-btn"><input type="radio" name="calendarType" value="lunar" />음력(평달)</label>
+              <label class="seg-btn"><input type="radio" name="calendarType" value="leap" />음력(윤달)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">생년월일</span>
+            <div class="grid-3">
+              <select id="birthYear"></select>
+              <select id="birthMonth"></select>
+              <select id="birthDay"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span class="field-label" style="margin:0;">출생 시각</span>
+              <label class="check-inline"><input type="checkbox" id="timeUnknown" /> 시간 모름</label>
+            </div>
+            <div class="grid-2">
+              <select id="birthHour"></select>
+              <select id="birthMinute"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="consultMemo">가장 답답한 고민 / 작명·타로 질문 <span class="field-hint">(선택)</span></label>
+            <input type="text" id="consultMemo" value="" placeholder="예: 올해 이직·재물운 흐름 / 연애·재회 타로 / 개명 후보 감정" />
+          </div>
+
+          <div class="astro-box">
+            <div style="font-size:12px; font-weight:800; color:var(--burgundy-800);">
+              ✨ 지금 무료로 내 사주팔자 원국과 올해의 개운 지수를 먼저 확인해 보세요!
+            </div>
+            <div class="astro-live" id="liveSolarText">생년월일시를 선택하시면 사주 원국 기초 분석이 준비됩니다.</div>
+          </div>
+
+          <button type="submit" class="btn-primary-gradient">
+            <span>🔮 무료 내 사주팔자 미리 보기 &amp; 1:1 상담 예약</span>
+          </button>
+        </form>
+
+        <div id="previewLockContainer" class="preview-lock-screen hidden">
+          <div style="text-align:center;">
+            <span style="background:rgba(246,216,143,0.18); color:#F6D88F; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">
+              단경작명연구소 · 기초 사주 원국 산출 완료
+            </span>
+            <h3 class="serif" style="font-size:18px; font-weight:800; margin-top:7px;" id="prevUserHeadline">
+              의뢰인님의 사주팔자 원국
+            </h3>
+          </div>
+
+          <div class="gold-gauge-wrap">
+            <div class="gold-ring" id="goldGaugeRing">
+              <div class="gold-ring-inner">
+                <span class="gold-pct" id="goldGaugePct">86%</span>
+                <span class="gold-ring-label" id="goldGaugeLabel">운세 전환·개운 지수</span>
+              </div>
+            </div>
+            <p style="font-size:13px; color:#FBE9C4; font-weight:700; text-align:center; margin-top:10px;" id="goldGaugeDesc">
+              기초 원국이 산출되었습니다. 아래에서 상담 일정을 예약해 주세요.
+            </p>
+          </div>
+
+          <div class="pillars-grid" id="prevPillarsGrid"></div>
+
+          <div class="free-fortune-box" id="freeGeneralFortuneBox">
+            <div class="free-fortune-item">
+              <span class="free-fortune-badge">📜 무료 공개 · 타고난 기질 및 총운 흐름</span>
+              <div class="free-fortune-text" id="freeGeneralFortuneText"></div>
+            </div>
+            <div class="free-fortune-item">
+              <span class="free-fortune-badge">🌅 무료 공개 · 올해(병오년) 신년운 핵심</span>
+              <div class="free-fortune-text" id="freeNewYearFortuneText"></div>
+            </div>
+          </div>
+
+          <div class="blur-lock-card">
+            <div class="blur-dummy-text">
+              단경작명연구소 심층 감명 요약: 귀하의 일간과 용신 구조, 재물·직업·애정이 열리는 결정적 월별 타이밍, 타로 카드 배열 및 이름 오행 보완 처방은 단경 원장과의 1:1 상담에서 구체적인 해법으로 상세히 안내해 드립니다.
+            </div>
+            <div class="lock-overlay-box">
+              <div class="lock-circle">🔒</div>
+              <div class="lock-msg" id="lockOverlayMessage">
+                <em>구체적인 월별 길흉·용신 처방·타로/작명 해법</em>은<br/>단경 원장과의 <em>1:1 정밀 상담</em>에서 확인하실 수 있습니다.
+              </div>
+              <button type="button" class="btn-lock-consult-cta" id="btnLockCardGoConsult">
+                🔮 구체적이고 정밀한 1:1 상담 신청하기 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-bottom-cta no-print">
+        <button type="button" class="btn-free-preview-mini" id="btnScrollToPreview">
+          <div style="color:#3BC9DB; font-size:12px; font-weight:900;">무료</div>
+          <div>원국 미리보기</div>
+        </button>
+        <button type="button" class="btn-go-checkout" id="btnProceedCheckout">
+          상담료 결제 및 예약 일시 선택 →
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 상담 방식·희망 예약 일시 선택 + 연락처 입력 + 결제 -->
+    <section id="viewCheckout" class="hidden">
+      <div class="checkout-dark-card">
+        <div id="adminModeNotice" class="hidden" style="background:#800020; color:#FBE9C4; padding:9px 12px; border-radius:10px; font-size:12px; font-weight:800; margin-bottom:12px;">
+          [원장님 관리자 모드] 날짜를 고른 뒤 시간대를 선택하면 해당 시간을 <b>예약 마감(휴무)</b>하거나 <b>마감 해제</b>할 수 있습니다.
+        </div>
+
+        <div style="font-size:11.5px; color:#3BC9DB; font-weight:800; margin-bottom:4px;">STEP 2 · 단경작명연구소 1:1 상담 예약 및 결제</div>
+        <h2 style="font-size:18px; font-weight:900; margin-bottom:4px;">상담 일시 예약 및 연락처 입력</h2>
+        <p style="font-size:12px; color:#A6A2AC; margin-bottom:14px;">
+          원하시는 상담 방식과 날짜·시간을 선택해 예약 접수하시면, 원장이 입금 계좌를 개별 안내해 드리며 입금 확인 후 최종 확정됩니다.
+        </p>
+
+        <div class="form-group">
+          <label class="field-label" style="color:#FFFFFF;">상담 진행 방식 (중 선택)</label>
+          <div class="seg-group" id="consultMethodGroup" style="flex-wrap:wrap;">
+            <label class="seg-btn active" style="min-width:30%;"><input type="radio" name="consultMethod" value="전화 1:1 상담" checked />📞 전화상담</label>
+            <label class="seg-btn" style="min-width:30%;"><input type="radio" name="consultMethod" value="카카오 페이스톡" />📹 카카오 페이스톡</label>
+            <label class="seg-btn" style="min-width:30%;"><input type="radio" name="consultMethod" value="카카오 보이스톡" />🎙️ 보이스톡</label>
+            <label class="seg-btn" style="min-width:46%;"><input type="radio" name="consultMethod" value="PDF 파일전달 (비대면 감명서)" />📄 PDF 파일전달</label>
+            <label class="seg-btn" style="min-width:46%;"><input type="radio" name="consultMethod" value="연구소 방문상담" />🏛️ 방문상담</label>
+          </div>
+        </div>
+
+        <div id="visitAddressBox" class="bank-white-card hidden" style="border:1.5px solid #F6D88F; background:#FFFDF8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--burgundy-800);">📍 단경작명연구소 방문 상담 주소지 안내</strong>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn-mini" id="btnToggleEditAddr">✏️ 주소수정</button>
+              <button type="button" class="btn-gold-sm" id="btnCopyVisitAddr">주소복사</button>
+            </div>
+          </div>
+          <div style="font-size:12.5px; font-weight:800; color:#1F191C; line-height:1.5;" id="displayVisitAddrLine">
+            부산광역시 부산진구 서전로10번길 61 쥬디스백화점신관1층(24무인꽃집라채움 옆)
+          </div>
+          <div id="addrEditPanel" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px dashed #D8C7B0;">
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="editVisitAddrInput" placeholder="예: 부산광역시 부산진구 서전로10번길 61 쥬디스백화점신관1층(24무인꽃집라채움 옆)" style="background:#FFF; color:#111; border-color:#CCC; padding:7px 9px; font-size:12px;" />
+              <button type="button" class="btn-gold-sm" id="btnSaveVisitAddr">저장</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group grid-2">
+          <div>
+            <label class="field-label" style="color:#FFFFFF;" for="bookingDate">희망 예약 날짜</label>
+            <input type="date" id="bookingDate" style="background:#252427; border:1.5px solid #3D3B40; color:#FFFFFF; border-radius:12px; padding:10px 11px; width:100%; font-family:inherit;" />
+          </div>
+          <div>
+            <label class="field-label" style="color:#FFFFFF;" for="bookingTimeSlot">희망 예약 시간대</label>
+            <select id="bookingTimeSlot" style="background:#252427; border-color:#3D3B40; color:#FFFFFF;">
+              <option value="" selected>날짜를 먼저 선택해 주세요</option>
+              <option value="오전 10:00">오전 10:00</option>
+              <option value="오전 11:30">오전 11:30</option>
+              <option value="오후 14:00">오후 14:00</option>
+              <option value="오후 15:30">오후 15:30</option>
+              <option value="오후 17:00">오후 17:00</option>
+              <option value="오후 19:30 (야간)">오후 19:30 (야간)</option>
+              <option value="오후 21:00 (야간)">오후 21:00 (야간)</option>
+            </select>
+          </div>
+        </div>
+        <div id="slotStatusHint" style="font-size:11.5px; color:#A6A2AC; margin:-6px 0 12px;">
+          날짜를 선택하면 이미 예약된 시간대가 자동 확인됩니다.
+        </div>
+
+        <div id="adminBlockActions" class="hidden" style="display:flex; gap:8px; margin-bottom:14px;">
+          <button type="button" id="btnAdminBlockSlot" style="flex:1; padding:10px; border-radius:10px; border:none; background:#E03131; color:#fff; font-weight:800; font-size:12px; cursor:pointer;">
+            선택 시간 마감(휴무) 등록
+          </button>
+          <button type="button" id="btnAdminUnblockSlot" style="flex:1; padding:10px; border-radius:10px; border:none; background:#20C997; color:#111; font-weight:800; font-size:12px; cursor:pointer;">
+            선택 시간 마감 해제
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" style="color:#FFFFFF;">휴대폰 번호 (예약 확정 안내용)</label>
+          <div class="phone-3grid">
+            <input type="tel" id="phone1" value="010" maxlength="3" />
+            <input type="tel" id="phone2" value="" maxlength="4" placeholder="앞자리" />
+            <input type="tel" id="phone3" value="" maxlength="4" placeholder="뒷자리" />
+          </div>
+        </div>
+
+        <div class="form-group grid-2">
+          <div>
+            <label class="field-label" style="color:#FFFFFF;" for="inputKakaoId">카카오톡 ID (선택)</label>
+            <input type="text" id="inputKakaoId" value="" placeholder="카톡 아이디 입력" />
+          </div>
+          <div>
+            <label class="field-label" style="color:#FFFFFF;" for="inputEmailAddr">이메일 주소 (예약증·요약본)</label>
+            <input type="email" id="inputEmailAddr" value="" placeholder="example@email.com" />
+          </div>
+        </div>
+
+        <div class="price-summary-box">
+          <div style="font-size:14px; font-weight:900; margin-bottom:10px; color:#F6D88F;">상담 예약 결제 금액</div>
+          <div class="price-row">
+            <span id="ckProductName" style="color:#E5E5EA;">사주 · 타로 · 작명 종합 상담</span>
+            <span id="ckOrigPrice" style="color:#A6A2AC; text-decoration:line-through;">100,000원</span>
+          </div>
+          <div class="price-row">
+            <span><span class="discount-pill">사전예약</span>온라인 예약 우대 할인</span>
+            <span id="ckDiscountAmt" style="color:#3BC9DB; font-weight:800;">-51,100원</span>
+          </div>
+          <div class="price-row" style="margin-top:10px; padding-top:10px; border-top:1px dashed #3D3B40; font-size:16px; font-weight:900;">
+            <span>최종 결제금액</span>
+            <span id="ckFinalPrice" style="color:#F6D88F; font-size:19px;">48,900원</span>
+          </div>
+        </div>
+
+        <div class="bank-white-card" style="border:1.5px solid #F6D88F; background:#FFFDF8;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--burgundy-800);">🔒 입금 계좌 보안 안내 (개별 발송)</strong>
+          </div>
+          <div style="font-size:12.2px; font-weight:700; color:#2B2125; line-height:1.55;">
+            금융 보안 및 개인정보 보호를 위해 <strong>홈페이지에는 계좌번호를 공개하지 않습니다.</strong><br/>
+            아래 <strong>[1:1 상담 예약 접수하기]</strong>를 완료하시면, 단경 원장이 입력하신 연락처(문자·카카오톡)로 입금 계좌를 개별 안내해 드리며 <strong>입금 확인 후 예약이 최종 확정</strong>됩니다.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" style="color:#FFFFFF;" for="ckDepositorName">입금 예정자명 <span style="font-weight:500; color:#A6A2AC; font-size:11px;">(의뢰인과 같으면 생략 가능)</span></label>
+          <input type="text" id="ckDepositorName" value="" placeholder="입금하실 분 성함 입력" />
+        </div>
+
+        <div style="background:rgba(224,49,49,0.18); border:1px solid #FF6B6B; border-radius:10px; padding:10px; margin-bottom:10px;">
+          <label class="check-inline" style="color:#FFFFFF;">
+            <input type="checkbox" id="chkPaidConfirm" />
+            <span id="ckPaidConfirmText">예약 접수 후 안내받을 계좌로 입금 확인 시 최종 확정됨을 확인했습니다.</span>
+          </label>
+        </div>
+
+        <!-- 개인정보 수집·이용 및 국외 처리 위탁 동의 (필수) + 마케팅 수신 동의 (선택) -->
+        <div style="background:#252427; border:1px solid #4A4750; border-radius:12px; padding:12px; margin-bottom:13px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <label class="check-inline" style="color:#FFFFFF; align-items:flex-start; line-height:1.45;">
+              <input type="checkbox" id="chkPrivacyAgree" style="margin-top:3px; flex-shrink:0;" />
+              <span><strong style="color:#F6D88F;">[필수]</strong> 개인정보 수집·이용 및 해외 클라우드 처리 위탁 동의</span>
+            </label>
+            <button type="button" id="btnTogglePrivacyDetail" style="background:none; border:1px solid #666; color:#E8CF96; border-radius:6px; padding:2px 7px; font-size:10.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">내용보기</button>
+          </div>
+          <div id="privacyDetailBox" style="margin-top:8px; padding:9px 10px; background:#19181A; border-radius:8px; font-size:11px; color:#C8C4CE; line-height:1.55;">
+            • <strong>수집·이용 목적:</strong> 사주·타로·작명 1:1 상담 예약 접수, 일정 안내 및 명식 사전 분석<br/>
+            • <strong>수집 항목:</strong> 성명, 연락처(휴대폰·카톡·이메일), 생년월일시, 성별, 상담 종류 및 문의 메모<br/>
+            • <strong>보유·이용 기간:</strong> 상담 완료 후 1년 보관 후 지체 없이 파기 (고객 요청 시 즉시 삭제)<br/>
+            • <strong>국외 처리 위탁 고지:</strong> 원활한 예약 접수 및 알림 발송을 위해 Supabase, Make.com, Google, Neon 클라우드 서버(해외)에 암호화되어 저장·전달됩니다.<br/>
+            <span style="color:#9E9AA4;">※ 동의를 거부하실 수 있으나, 거부 시 온라인 상담 예약 접수가 제한됩니다.</span>
+          </div>
+
+          <div style="margin-top:9px; padding-top:9px; border-top:1px dashed #3D3B40;">
+            <label class="check-inline" style="color:#E5E5EA; align-items:flex-start; line-height:1.45;">
+              <input type="checkbox" id="chkMarketingAgree" style="margin-top:3px; flex-shrink:0;" />
+              <span><strong style="color:#3BC9DB;">[선택]</strong> 재방문 상담 안내 및 주요 절기·운세 소식 수신 동의</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="btn-go-checkout" id="btnStartAnalyzeReport">
+          📅 1:1 상담 예약 접수하기 (입금 확인 후 확정)
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: 로딩 오버레이 -->
+    <div id="analyzingOverlay" class="analyzing-fullscreen hidden">
+      <div class="shrine-icon-box">🏛️</div>
+      <h3 style="font-size:19px; font-weight:900; margin-bottom:6px;">단경작명연구소 예약 접수 중 ...</h3>
+      <p style="font-size:12.5px; color:#AAAAAA; line-height:1.55;">
+        만세력 원국 데이터 정리 및<br/>선택하신 상담 일시 예약을 등록하고 있습니다.
+      </p>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="analyzeProgressFill"></div>
+      </div>
+      <div style="font-size:13px; font-weight:800; color:#3BC9DB;" id="analyzeProgressPct">17%</div>
+    </div>
+
+    <!-- VIEW 5: 예약 확정증 + 사전 분석 브리핑 -->
+    <section id="viewFinalReport" class="hidden" style="padding-bottom:36px;">
+      <div class="booking-receipt-card" id="bookingReceiptBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="background:rgba(246,216,143,0.2); color:#F6D88F; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px;">
+            ⏳ 단경작명연구소 예약 접수증 (입금확인 대기)
+          </span>
+          <span style="font-size:11px; color:#E8CF96;" id="receiptBookingNo">예약번호 DK-2026</span>
+        </div>
+        <h2 class="serif" style="font-size:19px; font-weight:900; color:#FFFFFF; margin-bottom:12px;" id="receiptHeadline">
+          홍길동님의 1:1 상담 예약이 접수되었습니다
+        </h2>
+        <div id="receiptRowsContainer"></div>
+      </div>
+
+      <div class="story-toc-hero">
+        <div style="font-size:11.5px; font-weight:800; color:var(--burgundy-700); margin-bottom:8px;" id="repMentorSubHeader">
+          단경작명연구소 사전 분석 브리핑 · 상담 전 핵심 체크포인트
+        </div>
+        <div class="toc-flex">
+          <div class="toc-mentor-avatar">
+            <img id="repMentorAvatarImg" src="릴스용사진.jpg" alt="단경작명연구소 원장" />
+          </div>
+          <ul class="toc-list" id="repTocList"></ul>
+        </div>
+      </div>
+
+      <div class="delivery-action-bar no-print">
+        <div style="font-size:12.5px; color:#FBE9C4; font-weight:900; margin-bottom:4px;" id="repDeliverySummary">
+          ⏳ 예약 접수 완료 (입금확인 대기) · 입금 계좌는 원장이 개별 안내해 드립니다
+        </div>
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(246,216,143,0.45); border-radius:10px; padding:9px 11px; margin-bottom:6px; font-size:11.5px; color:#F8F0F4; line-height:1.55;">
+          <strong style="color:#F6D88F;">⚠️ 자동 발송 안내 (필독)</strong><br/>
+          • 아래 버튼은 예약 내용을 <strong>복사</strong>하거나 <strong>문자·메일 앱을 열어주는 기능</strong>입니다.<br/>
+          • 버튼을 누른 뒤 열린 화면에서 <strong>직접 [붙여넣기] 또는 [전송/보내기] 버튼을 눌러주셔야</strong> 실제로 전송됩니다.
+        </div>
+        <button type="button" class="btn-deliver btn-kakao" id="btnSendKakaoNow">
+          💬 카카오톡용 예약접수증 복사 (복사 후 카톡방에 직접 전송)
+        </button>
+        <button type="button" class="btn-deliver" style="background:#20C997; color:#FFFFFF;" id="btnSendSmsNow">
+          📱 문자(SMS) 앱 열기 (열린 창에서 직접 전송 버튼 클릭)
+        </button>
+        <button type="button" class="btn-deliver btn-pdf" id="btnExportPdf">
+          📄 예약 접수증 &amp; 사전 브리핑 PDF 저장
+        </button>
+        <button type="button" class="btn-deliver btn-email" id="btnSendEmailNow">
+          ✉️ 이메일 앱 열기 (열린 창에서 직접 보내기 버튼 클릭)
+        </button>
+      </div>
+
+      <div id="chaptersResultContainer"></div>
+    </section>
+
+    <button type="button" class="pwa-floating-pill no-print" id="btnPwaInstall">
+      <span>📲</span>
+      <span>홈 화면에 추가하기</span>
+    </button>
+
+    <div id="toastBanner" class="toast-msg hidden"></div>
+
+    <!-- 실시간 예약 조회 모달 -->
+    <div id="reservationCheckModal" class="modal-backdrop hidden no-print">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="font-size:17px; font-weight:900; color:var(--burgundy-800);">🔍 실시간 예약 내역 확인</h3>
+          <button type="button" id="btnCloseCheckModalX" style="border:none; background:none; font-size:18px; font-weight:900; color:#665B60; cursor:pointer;">✕</button>
+        </div>
+        <p style="font-size:12px; color:#665B60; line-height:1.5; margin-bottom:12px;">
+          예약 시 입력하신 <strong>의뢰인 성함(또는 입금자명)</strong>과 <strong>연락처(뒤 4자리 또는 전체)</strong>를 입력하시면 확정된 상담 일시를 바로 확인하실 수 있습니다.
+        </p>
+
+        <div class="form-group" style="margin-bottom:9px;">
+          <label class="field-label" for="lookupClientName">의뢰인 성함 / 입금자명</label>
+          <input type="text" id="lookupClientName" placeholder="예: 홍길동" />
+        </div>
+        <div class="form-group" style="margin-bottom:11px;">
+          <label class="field-label" for="lookupClientPhone">연락처 (휴대폰 뒤 4자리 또는 전체 번호)</label>
+          <input type="text" id="lookupClientPhone" placeholder="예: 9523 또는 010-1234-5678" />
+        </div>
+
+        <button type="button" class="btn-primary-gradient" id="btnRunReservationLookup" style="padding:11px 14px;">
+          내 예약 내역 조회하기
+        </button>
+
+        <button type="button" id="btnAdminLookupAll" class="hidden" style="width:100%; margin-top:8px; padding:10px; border-radius:12px; border:1.5px solid var(--burgundy-800); background:#FDF3F7; color:var(--burgundy-800); font-size:12px; font-weight:900; cursor:pointer;">
+          [원장님 전용] 전체 확정 예약 목록 보기
+        </button>
+
+        <div id="lookupResultBox" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div id="pwaModal" class="modal-backdrop hidden no-print">
+      <div class="modal-card">
+        <h3 style="font-size:17px; font-weight:900; color:var(--burgundy-800); margin-bottom:8px;">📲 단경작명연구소 앱 홈 화면 추가</h3>
+        <p style="font-size:13px; color:#495057; line-height:1.6; margin-bottom:14px;">
+          바탕화면에 아이콘을 추가해 언제든 바로 상담 예약 및 만세력 확인을 이용하실 수 있습니다.<br/><br/>
+- <strong>아이폰(Safari):</strong> 하단 <strong>공유(↑)</strong> 버튼 → <strong>홈 화면에 추가</strong><br/>
+- <strong>안드로이드(Chrome):</strong> 우측 상단 <strong>⋮ 메뉴</strong> → <strong>홈 화면에 추가 / 앱 설치</strong>
+        </p>
+        <button type="button" class="btn-primary-gradient" id="btnClosePwaModal">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= [Supabase 연동 설정 · 단경 사주 프로젝트] ================= */
+      var SUPABASE_URL = "https://pkguwluynflgmukqokbe.supabase.co";
+      var SUPABASE_ANON_KEY = "sb_publishable_Q-9FlxT8Mlo4hn8FwLuipw_B8-_kmt3";
+      var ADMIN_SECRET = "dk1968"; // ?admin=dk1968 접속 시 시간 마감/해제 관리 모드 활성
+
+      var sbClient = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var trackSource = urlParams.get("track") || "direct";
+      var isAdminMode = urlParams.get("admin") === ADMIN_SECRET;
+      var bookedSlotsForDate = {};
+      /* ========================================================================= */
+
+      var DIRECTOR_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400">' +
+        '<defs><linearGradient id="bgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B83B6B"/><stop offset="100%" stop-color="#9B2C58"/></linearGradient></defs>' +
+        '<rect width="320" height="400" fill="url(#bgD)"/>' +
+        '<circle cx="160" cy="150" r="88" fill="none" stroke="rgba(246,216,143,0.18)" stroke-width="14"/>' +
+        '<path d="M104 134 Q112 76 164 78 Q214 80 216 134 Q202 104 160 104 Q118 104 104 134 Z" fill="#1E1E24"/>' +
+        '<ellipse cx="160" cy="152" rx="45" ry="56" fill="#F3CFB6"/>' +
+        '<rect x="122" y="138" width="32" height="22" rx="7" fill="none" stroke="#2B1E1A" stroke-width="3"/>' +
+        '<rect x="166" y="138" width="32" height="22" rx="7" fill="none" stroke="#2B1E1A" stroke-width="3"/>' +
+        '<line x1="154" y1="148" x2="166" y2="148" stroke="#2B1E1A" stroke-width="3"/>' +
+        '<circle cx="138" cy="149" r="3" fill="#1F191C"/>' +
+        '<circle cx="182" cy="149" r="3" fill="#1F191C"/>' +
+        '<path d="M146 178 Q160 187 174 178" stroke="#B5655C" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M56 400 Q72 246 160 240 Q248 246 264 400 Z" fill="#1E293B"/>' +
+        '<path d="M126 242 L160 320 L194 242 Z" fill="#FFFFFF"/>' +
+        '<text x="160" y="378" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FBE9C4">단경작명연구소 원장</text>' +
+        '</svg>'
+      );
+
+      var DIRECTOR_PROFILE = {
+        name: "단경작명연구소 원장",
+        role: "정통 명리학 · 성명학 · 심층 타로 1:1 상담",
+        img: "릴스용사진.jpg",
+        processedImg: "",
+        fallbackImg: DIRECTOR_FALLBACK_SVG
+      };
+
+      function recolorPhotoBgToBurgundy(srcUrl, callback) {
+        var probe = new Image();
+        probe.onload = function () {
+          try {
+            var w = probe.naturalWidth || 320;
+            var h = probe.naturalHeight || 400;
+            var cvs = document.createElement("canvas");
+            cvs.width = w;
+            cvs.height = h;
+            var ctx = cvs.getContext("2d");
+
+            var grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, "#B83B6B");
+            grad.addColorStop(1, "#9B2C58");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            var tmp = document.createElement("canvas");
+            tmp.width = w;
+            tmp.height = h;
+            var tctx = tmp.getContext("2d");
+            tctx.drawImage(probe, 0, 0, w, h);
+
+            var imgData = tctx.getImageData(0, 0, w, h);
+            var d = imgData.data;
+            for (var i = 0; i < d.length; i += 4) {
+              var r = d[i], g = d[i + 1], b = d[i + 2];
+              var isPurpleBg = (b > g + 16) && (r > g + 6) && (r < 175) && (b < 210);
+              if (isPurpleBg) {
+                var strength = Math.min(1, ((b - g) - 16) / 36);
+                d[i + 3] = Math.round(255 * (1 - strength));
+              }
+            }
+            tctx.putImageData(imgData, 0, 0);
+            ctx.drawImage(tmp, 0, 0);
+            callback(cvs.toDataURL("image/png"));
+          } catch (err) {
+            callback(srcUrl);
+          }
+        };
+        probe.onerror = function () {
+          callback("");
+        };
+        probe.src = srcUrl;
+      }
+
+      var PRODUCTS = [
+        {
+          id: "total_consult",
+          cats: ["all", "saju", "tarot", "naming"],
+          badgeText: "단경작명연구소 · 대표 종합 감정",
+          specialtyTag: "정통 명리·타로·성명학 · 1:1 원장 직접 상담",
+          title: "사주 · 타로 · 작명<br/>1:1 심층 종합 상담 (30~40분)",
+          plainTitle: "사주 · 타로 · 작명 1:1 심층 종합 상담 (30~40분)",
+          subtitle: "인생의 큰 방향(사주) + 지금 당장의 선택(타로) + 이름 기운 감정",
+          discountPct: 51,
+          origPrice: 100000,
+          salePrice: 48900,
+          gaugeLabel: "종합 개운·전환 지수",
+          gaugeDesc: "답답했던 고민의 원인과 가장 유리한 움직임의 시기를 명쾌하게 짚어드립니다.",
+          laurels: [
+            ["정통 명리·성명학", "타고난 사주 원국과 이름 오행의 정밀 조화"],
+            ["사주 × 타로 입체풀이", "큰 운의 흐름(사주)과 단기 선택(타로) 동시 해법"],
+            ["1:1 책임 예약 상담", "전화 · 카카오 페이스톡 / 보이스톡 / PDF 파일전달 · 방문상담 중 선택"]
+          ],
+          chapters: [
+            "1장. 타고난 사주팔자 원국과 일간(나)의 핵심 기질",
+            "2장. 오행 균형 분석과 부족한 기운을 채우는 용신(用神)",
+            "3장. 2026~2027 대운·세운 변곡점과 재물·직업 타이밍",
+            "4장. 심층 타로 리딩 연계 핵심 질문 사전 점검",
+            "5장. 현재 성명 음양오행·수리 길흉 체크포인트",
+            "6장. 1:1 상담 전 준비하시면 좋은 질문 가이드",
+            "7장. 단경작명연구소 원장 책임 상담 안내"
+          ]
+        },
+        {
+          id: "naming_premium",
+          cats: ["all", "naming"],
+          badgeText: "단경작명연구소 · 정통 성명학",
+          specialtyTag: "사주 용신 보완 · 발음·수리·자원오행 정통 작명",
+          title: "신생아 작명 · 개명 상담<br/>(맞춤 추천 5안)",
+          plainTitle: "신생아 작명 · 개명 상담 (추천 5안)",
+          subtitle: "사주에 부족한 기운을 채우고 평생 복을 부르는 좋은 이름 설계",
+          discountPct: 17,
+          origPrice: 300000,
+          salePrice: 250000,
+          gaugeLabel: "용신 보완 적합도",
+          gaugeDesc: "사주에 부족한 오행을 채우고 평생 불릴 좋은 기운의 이름을 설계합니다.",
+          laurels: [
+            ["정통 성명학 원칙", "사주 용신 보완·발음오행·수리격 3중 검증"],
+            ["맞춤 작명안 5선", "의미·한자 풀이·부르기 좋은 현대적 감각 반영"],
+            ["1:1 책임 예약 상담", "전화 · 카카오 페이스톡 / 보이스톡 / PDF 파일전달 · 방문상담 중 선택"]
+          ],
+          chapters: [
+            "1장. 의뢰인(또는 아기) 타고난 사주팔자 원국",
+            "2장. 사주 오행 과다·부족 진단 및 핵심 용신 설정",
+            "3장. 평생 운의 흐름에 맞춘 성명학 보완 방향",
+            "4장. 피해야 할 불용한자 및 수리 흉격 점검",
+            "5장. 발음오행·자원오행 조화 설계 기준",
+            "6장. 선호 이미지·돌림자 사전 체크리스트",
+            "7장. 단경작명연구소 작명 진행 및 확정 안내"
+          ]
+        },
+        {
+          id: "saju_tarot_focus",
+          cats: ["all", "saju", "tarot"],
+          badgeText: "단경작명연구소 · 집중 상담",
+          specialtyTag: "정통 명리 시운 + 심층 타로 교차 검증",
+          title: "정밀 사주 + 심층 타로<br/>집중 상담 (20~30분)",
+          plainTitle: "정밀 사주 + 심층 타로 집중 상담 (20~30분)",
+          subtitle: "이직·사업·재물·연애·재회, 지금 움직여야 할지 기다려야 할지 해답 제시",
+          discountPct: 44,
+          origPrice: 70000,
+          salePrice: 38900,
+          gaugeLabel: "시기 포착·결단 지수",
+          gaugeDesc: "사주의 시운과 타로의 즉각적인 통찰을 결합해 최적의 선택을 돕습니다.",
+          laurels: [
+            ["정통 사주 시운 분석", "재물·직업·애정운이 열리는 결정적 타이밍 포착"],
+            ["사주 + 타로 교차검증", "장기 운세 흐름과 상대방 속마음·단기 결과 분석"],
+            ["1:1 책임 예약 상담", "전화 · 카카오 페이스톡 / 보이스톡 / PDF 파일전달 · 방문상담 중 선택"]
+          ],
+          chapters: [
+            "1장. 타고난 사주팔자 원국 및 현재 시운 진단",
+            "2장. 핵심 오행 흐름과 재물·직업·애정 기운",
+            "3장. 올해와 내년 월별 주의 시기 및 길일 흐름",
+            "4장. 심층 타로 카드로 보는 핵심 질문의 향방",
+            "5장. 현재 이름 기운 간단 점검",
+            "6장. 상담 효율을 높이는 질문 정리법",
+            "7장. 단경작명연구소 1:1 집중 상담 안내"
+          ]
+        },
+        {
+          id: "tarot_deep",
+          cats: ["all", "tarot"],
+          badgeText: "단경작명연구소 · 심층 타로 리딩",
+          specialtyTag: "사주 기반 심층 타로 · 핵심 고민 3가지 집중",
+          title: "단경 심층 타로 1:1 리딩<br/>(10~15분 · 고민 3가지)",
+          plainTitle: "단경 심층 타로 1:1 리딩 (10~15분 · 고민 3가지)",
+          subtitle: "그 사람의 속마음·재회 가능성·이직·금전 흐름에 대한 명쾌한 직관 리딩",
+          discountPct: 37,
+          origPrice: 30000,
+          salePrice: 18900,
+          gaugeLabel: "직관·해법 명료도",
+          gaugeDesc: "복잡하게 얽힌 상황의 원인과 향후 3개월~6개월 전개를 짚어드립니다.",
+          laurels: [
+            ["사주 기반 타로 리딩", "기본 명리 기운을 바탕으로 한 입체적 카드 해석"],
+            ["고민 3가지 집중", "모호한 위로가 아닌 현실적인 행동 지침 제시"],
+            ["1:1 책임 예약 상담", "전화 · 카카오 페이스톡 / 보이스톡 / PDF 파일전달 · 방문상담 중 선택"]
+          ],
+          chapters: [
+            "1장. 기본 사주 기운과 현재 심리적 흐름",
+            "2장. 오행 균형으로 본 대인·애정·재물 성향",
+            "3장. 단기 시운의 변화 포인트",
+            "4장. 심층 타로 3대 핵심 질문 리딩 포인트",
+            "5장. 개운을 돕는 일상 습관 및 이름 기운",
+            "6장. 타로 리딩 전 질문 구체화 팁",
+            "7장. 단경작명연구소 원장 1:1 상담 안내"
+          ]
+        }
+      ];
+
+      var activeCat = "all";
+      var activeProduct = PRODUCTS[0];
+      var computedSaju = null;
+      var deferredInstallPrompt = null;
+
+      var bankConfig = {
+        brandTitle: "단경작명연구소",
+        visitAddress: "부산광역시 부산진구 서전로10번길 61 쥬디스백화점신관1층(24무인꽃집라채움 옆)"
+      };
+
+      try {
+        var savedBank = localStorage.getItem("dankyeong_addr_cfg_v4");
+        if (savedBank) {
+          var parsedBank = JSON.parse(savedBank);
+          if (parsedBank.visitAddress) bankConfig.visitAddress = parsedBank.visitAddress;
+        }
+      } catch (e) {}
+
+      var STEMS = [
+        { kr: "갑", hj: "甲", el: "wood", cls: "el-wood" },
+        { kr: "을", hj: "乙", el: "wood", cls: "el-wood" },
+        { kr: "병", hj: "丙", el: "fire", cls: "el-fire" },
+        { kr: "정", hj: "丁", el: "fire", cls: "el-fire" },
+        { kr: "무", hj: "戊", el: "earth", cls: "el-earth" },
+        { kr: "기", hj: "己", el: "earth", cls: "el-earth" },
+        { kr: "경", hj: "庚", el: "metal", cls: "el-metal" },
+        { kr: "신", hj: "辛", el: "metal", cls: "el-metal" },
+        { kr: "임", hj: "壬", el: "water", cls: "el-water" },
+        { kr: "계", hj: "癸", el: "water", cls: "el-water" }
+      ];
+      var BRANCHES = [
+        { kr: "자", hj: "子", el: "water", cls: "el-water", animal: "쥐", mainStem: 9 },
+        { kr: "축", hj: "丑", el: "earth", cls: "el-earth", animal: "소", mainStem: 5 },
+        { kr: "인", hj: "寅", el: "wood", cls: "el-wood", animal: "호랑이", mainStem: 0 },
+        { kr: "묘", hj: "卯", el: "wood", cls: "el-wood", animal: "토끼", mainStem: 1 },
+        { kr: "진", hj: "辰", el: "earth", cls: "el-earth", animal: "용", mainStem: 4 },
+        { kr: "사", hj: "巳", el: "fire", cls: "el-fire", animal: "뱀", mainStem: 2 },
+        { kr: "오", hj: "午", el: "fire", cls: "el-fire", animal: "말", mainStem: 3 },
+        { kr: "미", hj: "未", el: "earth", cls: "el-earth", animal: "양", mainStem: 5 },
+        { kr: "신", hj: "申", el: "metal", cls: "el-metal", animal: "원숭이", mainStem: 6 },
+        { kr: "유", hj: "酉", el: "metal", cls: "el-metal", animal: "닭", mainStem: 7 },
+        { kr: "술", hj: "戌", el: "earth", cls: "el-earth", animal: "개", mainStem: 4 },
+        { kr: "해", hj: "亥", el: "water", cls: "el-water", animal: "돼지", mainStem: 8 }
+      ];
+      var EL_KR = { wood: "목(木)", fire: "화(火)", earth: "토(土)", metal: "금(金)", water: "수(水)" };
+      var TEN_GODS = ["비견", "겁재", "식신", "상관", "편재", "정재", "편관", "정관", "편인", "정인"];
+      var TWELVE_STAGES = ["장생", "목욕", "관대", "건록", "제왕", "쇠", "병", "사", "묘", "절", "태", "양"];
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+      function getJDN(y, m, d) {
+        var a = Math.floor((14 - m) / 12);
+        var y2 = y + 4800 - a;
+        var m2 = m + 12 * a - 3;
+        return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+      }
+
+      function getTenGod(dayStemIdx, targetStemIdx) {
+        var dEl = Math.floor(dayStemIdx / 2);
+        var tEl = Math.floor(targetStemIdx / 2);
+        var diff = (tEl - dEl + 5) % 5;
+        var samePol = (dayStemIdx % 2) === (targetStemIdx % 2);
+        return TEN_GODS[diff * 2 + (samePol ? 0 : 1)];
+      }
+
+      function getTwelveStage(dayStemIdx, branchIdx) {
+        var startMap = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+        var s = startMap[dayStemIdx];
+        var isYang = (dayStemIdx % 2 === 0);
+        var offset = isYang ? (branchIdx - s + 12) % 12 : (s - branchIdx + 12) % 12;
+        return TWELVE_STAGES[offset];
+      }
+
+      function computeSajuData(cfg) {
+        var y = cfg.year, m = cfg.month, d = cfg.day;
+        if (cfg.calType !== "solar") {
+          var approxUtc = Date.UTC(y, m - 1, d) + (cfg.calType === "leap" ? 44 : 29) * 86400000;
+          var dtObj = new Date(approxUtc);
+          y = dtObj.getUTCFullYear();
+          m = dtObj.getUTCMonth() + 1;
+          d = dtObj.getUTCDate();
+        }
+
+        var clockSec = cfg.hour * 3600 + cfg.minute * 60 - 1800;
+        var dayShift = 0;
+        while (clockSec < 0) { clockSec += 86400; dayShift -= 1; }
+        while (clockSec >= 86400) { clockSec -= 86400; dayShift += 1; }
+
+        var tH = Math.floor(clockSec / 3600);
+        var trueTimeStr = pad2(cfg.hour) + ":" + pad2(cfg.minute);
+
+        var adjDate = new Date(Date.UTC(y, m - 1, d) + dayShift * 86400000);
+        var ay = adjDate.getUTCFullYear(), am = adjDate.getUTCMonth() + 1, ad = adjDate.getUTCDate();
+
+        var solarYear = (am === 1 || (am === 2 && ad < 4)) ? ay - 1 : ay;
+        var yStem = ((solarYear - 4) % 10 + 10) % 10;
+        var yBranch = ((solarYear - 4) % 12 + 12) % 12;
+
+        var ipchunCut = [4, 6, 5, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+        var mOffset = (ad >= ipchunCut[am - 1]) ? am - 2 : am - 3;
+        var mBranch = ((mOffset + 2) % 12 + 12) % 12;
+        var mStemStart = [2, 4, 6, 8, 0][yStem % 5];
+        var mStem = (mStemStart + ((mBranch - 2 + 12) % 12)) % 10;
+
+        var jdn = getJDN(ay, am, ad);
+        if (tH === 23) jdn += 1;
+        var dStem = ((jdn + 9) % 10 + 10) % 10;
+        var dBranch = ((jdn + 1) % 12 + 12) % 12;
+
+        var hBranch = cfg.timeUnknown ? -1 : Math.floor(((tH + 1) % 24) / 2);
+        var hStemStart = [0, 2, 4, 6, 8][dStem % 5];
+        var hStem = cfg.timeUnknown ? -1 : (hStemStart + hBranch) % 10;
+
+        var pillars = [
+          { label: "생시(時)", s: hStem, b: hBranch },
+          { label: "생일(日)", s: dStem, b: dBranch, isDay: true },
+          { label: "생월(月)", s: mStem, b: mBranch },
+          { label: "생년(年)", s: yStem, b: yBranch }
+        ].map(function (p) {
+          if (p.s < 0) return { label: p.label, sObj: null, bObj: null, sTen: "시간미상", bTen: "-", stage: "-" };
+          var sObj = STEMS[p.s];
+          var bObj = BRANCHES[p.b];
+          return {
+            label: p.label,
+            sObj: sObj,
+            bObj: bObj,
+            sTen: p.isDay ? "일간(나)" : getTenGod(dStem, p.s),
+            bTen: getTenGod(dStem, bObj.mainStem),
+            stage: getTwelveStage(dStem, p.b)
+          };
+        });
+
+        var elCounts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+        pillars.forEach(function (p) {
+          if (p.sObj) { elCounts[p.sObj.el] += 1; elCounts[p.bObj.el] += 1; }
+        });
+        var sortedEl = Object.keys(elCounts).sort(function (a, b) { return elCounts[b] - elCounts[a]; });
+        var strongEl = sortedEl[0];
+        var weakEl = sortedEl[sortedEl.length - 1];
+        var luckyPct = 80 + ((dStem * 3 + dBranch + mBranch) % 15);
+
+        return {
+          name: cfg.name.trim() || "의뢰인",
+          gender: cfg.gender,
+          memo: cfg.memo || "",
+          solarDateStr: ay + "년 " + am + "월 " + ad + "일",
+          trueTimeStr: cfg.timeUnknown ? "시간 미상(삼주 분석)" : trueTimeStr,
+          trueJijiStr: cfg.timeUnknown ? "미상" : BRANCHES[hBranch].kr + "시(" + BRANCHES[hBranch].hj + "時)",
+          pillars: pillars,
+          dayMaster: STEMS[dStem],
+          yearBranch: BRANCHES[yBranch],
+          strongEl: strongEl,
+          weakEl: weakEl,
+          luckyPct: luckyPct
+        };
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toastBanner");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () { el.classList.add("hidden"); }, 3200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (successMsg) showToast(successMsg);
+      }
+
+      function switchView(viewName) {
+        ["viewHome", "viewDetail", "viewCheckout", "viewFinalReport"].forEach(function (id) {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById(viewName === "home" ? "viewHome" :
+          viewName === "detail" ? "viewDetail" :
+          viewName === "checkout" ? "viewCheckout" : "viewFinalReport").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function syncDirectorImages() {
+        var activeSrc = DIRECTOR_PROFILE.processedImg || DIRECTOR_PROFILE.img;
+        ["homeDirectorImg", "detMentorImg", "repMentorAvatarImg"].forEach(function (id) {
+          var imgEl = document.getElementById(id);
+          if (!imgEl) return;
+          imgEl.onerror = function () {
+            if (this.src !== DIRECTOR_PROFILE.fallbackImg) {
+              this.src = DIRECTOR_PROFILE.fallbackImg;
+            }
+          };
+          imgEl.src = activeSrc;
+        });
+      }
+
+      function applyAndRecolorDirectorPhoto(rawUrl, doneCb) {
+        DIRECTOR_PROFILE.img = rawUrl;
+        DIRECTOR_PROFILE.processedImg = "";
+        recolorPhotoBgToBurgundy(rawUrl, function (convertedUrl) {
+          if (convertedUrl) DIRECTOR_PROFILE.processedImg = convertedUrl;
+          syncDirectorImages();
+          if (doneCb) doneCb();
+        });
+      }
+
+      function renderProductList() {
+        var container = document.getElementById("productListContainer");
+        var filtered = PRODUCTS.filter(function (p) {
+          return activeCat === "all" || p.cats.indexOf(activeCat) !== -1;
+        });
+        if (!filtered.length) filtered = PRODUCTS;
+
+        container.innerHTML = "";
+        filtered.forEach(function (prod) {
+          var card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML =
+            '<div class="prod-thumb">' +
+              '<img alt="단경작명연구소 원장" />' +
+              '<span class="prod-thumb-badge">단경 원장</span>' +
+            '</div>' +
+            '<div class="prod-info">' +
+              '<div class="prod-title">' + prod.title + '</div>' +
+              '<div class="prod-sub">' + prod.subtitle + '</div>' +
+              '<div class="prod-rating">🏛️ ' + prod.specialtyTag + '</div>' +
+              '<div class="prod-price-row">' +
+                '<span class="prod-discount">' + prod.discountPct + '%</span>' +
+                '<span class="prod-price">' + prod.salePrice.toLocaleString() + '원</span>' +
+                '<span class="prod-orig">' + prod.origPrice.toLocaleString() + '원</span>' +
+              '</div>' +
+            '</div>';
+
+          var imgEl = card.querySelector("img");
+          imgEl.onerror = function () {
+            if (this.src !== DIRECTOR_PROFILE.fallbackImg) this.src = DIRECTOR_PROFILE.fallbackImg;
+          };
+          imgEl.src = DIRECTOR_PROFILE.processedImg || DIRECTOR_PROFILE.img;
+
+          card.addEventListener("click", function () {
+            openProductDetail(prod.id);
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function openProductDetail(prodId) {
+        var found = PRODUCTS.filter(function (p) { return p.id === prodId; })[0];
+        if (found) activeProduct = found;
+
+        document.getElementById("detMentorBadge").textContent = activeProduct.badgeText;
+        document.getElementById("detProductTitle").innerHTML = activeProduct.title;
+        document.getElementById("detBullets").innerHTML = activeProduct.laurels.map(function (l) {
+          return "<li>• " + l[0] + " " + l[1] + "</li>";
+        }).join("");
+        syncDirectorImages();
+
+        document.getElementById("laurel1Big").textContent = activeProduct.laurels[0][0];
+        document.getElementById("laurel1Sub").textContent = activeProduct.laurels[0][1];
+        document.getElementById("laurel2Big").textContent = activeProduct.laurels[1][0];
+        document.getElementById("laurel2Sub").textContent = activeProduct.laurels[1][1];
+        document.getElementById("laurel3Big").textContent = activeProduct.laurels[2][0];
+        document.getElementById("laurel3Sub").textContent = activeProduct.laurels[2][1];
+
+        document.getElementById("btnProceedCheckout").textContent =
+          activeProduct.salePrice.toLocaleString() + "원 결제 및 상담 일시 예약 →";
+        document.getElementById("previewLockContainer").classList.add("hidden");
+
+        switchView("detail");
+      }
+
+      function validateSajuInputs() {
+        var name = document.getElementById("userName").value.trim();
+        var genderEl = document.querySelector("input[name='gender']:checked");
+        var yVal = document.getElementById("birthYear").value;
+        var mVal = document.getElementById("birthMonth").value;
+        var dVal = document.getElementById("birthDay").value;
+        var timeUnknown = document.getElementById("timeUnknown").checked;
+        var hVal = document.getElementById("birthHour").value;
+        var minVal = document.getElementById("birthMinute").value;
+
+        if (!name) { showToast("의뢰인 성함을 입력해 주세요."); document.getElementById("userName").focus(); return null; }
+        if (!genderEl) { showToast("성별(여성/남성)을 선택해 주세요."); return null; }
+        if (!yVal || !mVal || !dVal) { showToast("생년월일(년·월·일)을 모두 선택해 주세요."); return null; }
+        if (!timeUnknown && (hVal === "" || minVal === "")) {
+          showToast("출생 시각(시·분)을 선택하거나 '시간 모름'을 체크해 주세요.");
+          return null;
+        }
+
+        return {
+          name: name,
+          gender: genderEl.value,
+          memo: document.getElementById("consultMemo").value.trim(),
+          calType: document.querySelector("input[name='calendarType']:checked").value,
+          year: parseInt(yVal, 10),
+          month: parseInt(mVal, 10),
+          day: parseInt(dVal, 10),
+          timeUnknown: timeUnknown,
+          hour: timeUnknown ? 12 : parseInt(hVal, 10),
+          minute: timeUnknown ? 0 : parseInt(minVal, 10)
+        };
+      }
+
+      /* ================= [Supabase 실시간 예약 조회/차단/관리자 함수] ================= */
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function openReservationCheckModal() {
+        var modal = document.getElementById("reservationCheckModal");
+        var resultBox = document.getElementById("lookupResultBox");
+        if (!modal) return;
+        resultBox.innerHTML = "";
+        var curName = document.getElementById("userName") ? document.getElementById("userName").value.trim() : "";
+        if (curName && !document.getElementById("lookupClientName").value.trim()) {
+          document.getElementById("lookupClientName").value = curName;
+        }
+        if (isAdminMode) {
+          document.getElementById("btnAdminLookupAll").classList.remove("hidden");
+        }
+        modal.classList.remove("hidden");
+      }
+
+      function renderLookupResults(rows, isAllAdmin) {
+        var resultBox = document.getElementById("lookupResultBox");
+        if (!rows || !rows.length) {
+          resultBox.innerHTML =
+            '<div style="background:#FFF5F5; border:1px solid #FFC9C9; color:#C92A2A; border-radius:12px; padding:12px; font-size:12.5px; font-weight:700; line-height:1.5;">' +
+            '일치하는 예약 내역을 찾지 못했습니다.<br/>입력하신 성함(또는 입금자명)과 연락처 뒤 4자리를 다시 확인해 주세요.' +
+            '</div>';
+          return;
+        }
+
+        var html = '<div style="font-size:12px; font-weight:900; color:#9B2C58; margin-bottom:6px;">' +
+          (isAllAdmin ? '📋 전체 확정 예약 목록 (' + rows.length + '건)' : '✓ 확인된 예약 내역 (' + rows.length + '건)') +
+          '</div>';
+
+        rows.forEach(function (r) {
+          var isVisit = (r.consult_mode || "").indexOf("방문") !== -1;
+          var stLabel = r.status === "blocked" ? "원장님 일정마감" : (r.status === "pending" ? "입금확인 대기 (예약접수)" : "예약 확정");
+          html +=
+            '<div style="background:#FCF8F5; border:1.5px solid #E8D5DE; border-radius:14px; padding:12px; margin-top:8px;">' +
+              '<span style="display:inline-block; background:#9B2C58; color:#FBE9C4; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:6px;">' + escapeHtml(stLabel) + '</span>' +
+              '<div style="font-size:12.5px; color:#1F191C; margin-bottom:3px;"><strong>예약일시:</strong> <span style="color:#9B2C58; font-weight:900;">' + escapeHtml(r.res_date) + ' ' + escapeHtml(r.res_time) + '</span></div>' +
+              '<div style="font-size:12.5px; color:#1F191C; margin-bottom:3px;"><strong>상담종류:</strong> ' + escapeHtml(r.service_type || "-") + '</div>' +
+              '<div style="font-size:12.5px; color:#1F191C; margin-bottom:3px;"><strong>진행방식:</strong> ' + escapeHtml(r.consult_mode || "-") + '</div>' +
+              '<div style="font-size:12.5px; color:#1F191C; margin-bottom:3px;"><strong>의뢰인/연락처:</strong> ' + escapeHtml(r.client_name || "-") + ' (' + escapeHtml(r.client_phone || "-") + ')</div>' +
+              (r.memo ? '<div style="font-size:12.5px; color:#1F191C; margin-bottom:3px;"><strong>메모/입금자:</strong> ' + escapeHtml(r.memo) + '</div>' : '') +
+              (isVisit ? '<div style="font-size:12px; color:#7A2044; font-weight:700; margin-top:4px;">📍 방문장소: ' + escapeHtml(bankConfig.visitAddress) + '</div>' : '') +
+            '</div>';
+        });
+
+        resultBox.innerHTML = html;
+      }
+
+      async function lookupClientReservations() {
+        var resultBox = document.getElementById("lookupResultBox");
+        if (!sbClient) {
+          showToast("데이터베이스 연결을 확인해 주세요.");
+          return;
+        }
+        var nameInput = document.getElementById("lookupClientName").value.trim();
+        var phoneInput = document.getElementById("lookupClientPhone").value.trim();
+
+        if (!nameInput || !phoneInput) {
+          showToast("의뢰인 성함과 연락처(뒤 4자리 이상)를 모두 입력해 주세요.");
+          return;
+        }
+
+        resultBox.innerHTML = '<div style="text-align:center; padding:14px; font-size:12.5px; color:#665B60; font-weight:700;">예약 내역을 조회하고 있습니다...</div>';
+
+        var digitsOnly = phoneInput.replace(/[^0-9]/g, "");
+        if (digitsOnly.length < 4 && phoneInput.length < 4) {
+          resultBox.innerHTML =
+            '<div style="background:#FFF5F5; border:1px solid #FFC9C9; color:#C92A2A; border-radius:12px; padding:12px; font-size:12px; font-weight:700;">' +
+            '보안을 위해 연락처 뒤 4자리 이상 또는 전체 번호를 정확히 입력해 주세요.' +
+            '</div>';
+          return;
+        }
+
+        var resp = await sbClient.rpc("lookup_my_reservation", {
+          p_name: nameInput,
+          p_phone: digitsOnly.length >= 4 ? digitsOnly : phoneInput
+        });
+
+        if (resp.error) {
+          resultBox.innerHTML =
+            '<div style="background:#FFF5F5; border:1px solid #FFC9C9; color:#C92A2A; border-radius:12px; padding:12px; font-size:12px; font-weight:700;">' +
+            '조회 중 오류가 발생했습니다: ' + escapeHtml(resp.error.message) +
+            '</div>';
+          return;
+        }
+
+        var matched = (resp.data || []).filter(function (row) {
+          var cName = (row.client_name || "").trim();
+          var cMemo = (row.memo || "").trim();
+          var nameOk = (cName === nameInput) || (cName.indexOf(nameInput) !== -1) || (cMemo.indexOf("입금자:" + nameInput) !== -1);
+
+          var rawPhone = (row.client_phone || "").trim();
+          var rowDigits = rawPhone.replace(/[^0-9]/g, "");
+          var phoneOk = (digitsOnly.length >= 4 && rowDigits)
+            ? (rowDigits.slice(-digitsOnly.length) === digitsOnly || rowDigits === digitsOnly)
+            : (rawPhone.toLowerCase() === phoneInput.toLowerCase());
+          return nameOk && phoneOk;
+        });
+
+        renderLookupResults(matched, false);
+      }
+
+      async function lookupAllReservationsForAdmin() {
+        var resultBox = document.getElementById("lookupResultBox");
+        if (!sbClient || !isAdminMode) return;
+        resultBox.innerHTML = '<div style="text-align:center; padding:14px; font-size:12.5px; color:#665B60; font-weight:700;">전체 예약 현황 조회 중...</div>';
+
+        var resp = await sbClient
+          .from("reservations")
+          .select("id, res_date, res_time, service_type, consult_mode, client_name, client_phone, memo, status")
+          .neq("status", "blocked")
+          .order("res_date", { ascending: false })
+          .order("res_time", { ascending: true })
+          .limit(30);
+
+        if (resp.error) {
+          showToast("조회 실패: " + resp.error.message);
+          return;
+        }
+        renderLookupResults(resp.data || [], true);
+      }
+
+      async function refreshBookedSlotsForDate(dateStr) {
+        var timeSel = document.getElementById("bookingTimeSlot");
+        var hintEl = document.getElementById("slotStatusHint");
+        bookedSlotsForDate = {};
+
+        if (!dateStr) {
+          hintEl.textContent = "날짜를 선택하면 이미 예약된 시간대가 자동 확인됩니다.";
+          return;
+        }
+        if (!sbClient) {
+          hintEl.textContent = "DB 연결 대기 중입니다.";
+          return;
+        }
+
+        hintEl.textContent = "예약 가능 시간 확인 중...";
+        var resp = await sbClient.rpc("get_booked_slots", {
+          p_date: dateStr
+        });
+
+        if (resp.error) {
+          hintEl.textContent = "예약 현황 조회 중 일시 오류가 발생했습니다.";
+          return;
+        }
+
+        (resp.data || []).forEach(function (row) {
+          bookedSlotsForDate[row.res_time] = row.status || "confirmed";
+        });
+
+        var currentVal = timeSel.value;
+        var availableCount = 0;
+
+        Array.from(timeSel.options).forEach(function (opt) {
+          if (!opt.value) return;
+          if (!opt.dataset.baseText) opt.dataset.baseText = opt.textContent;
+          var st = bookedSlotsForDate[opt.value];
+          if (st) {
+            if (isAdminMode) {
+              opt.disabled = false;
+              opt.textContent = opt.dataset.baseText + (st === "blocked" ? " [원장마감]" : (st === "pending" ? " [입금대기]" : " [예약확정]"));
+            } else {
+              opt.disabled = true;
+              opt.textContent = opt.dataset.baseText + (st === "pending" ? " (예약접수중)" : " (예약마감)");
+              if (currentVal === opt.value) timeSel.value = "";
+            }
+          } else {
+            opt.disabled = false;
+            opt.textContent = opt.dataset.baseText;
+            availableCount += 1;
+          }
+        });
+
+        if (isAdminMode) {
+          hintEl.textContent = "[관리자 모드] 시간대를 선택한 뒤 아래 마감/해제 버튼을 누르세요.";
+        } else if (availableCount === 0) {
+          hintEl.textContent = "선택하신 날짜는 모든 시간대가 마감되었습니다. 다른 날짜를 선택해 주세요.";
+        } else {
+          hintEl.textContent = "예약 가능한 시간대가 실시간 반영되었습니다.";
+        }
+      }
+
+      async function saveReservationToSupabase(bkObj) {
+        if (!sbClient) return { ok: true };
+        var cleanTitle = activeProduct.plainTitle || activeProduct.title.replace(/<br\s*\/?>/gi, " ");
+        var birthSummary = computedSaju
+          ? (computedSaju.solarDateStr + " / " + computedSaju.trueTimeStr + " (" + computedSaju.trueJijiStr + ") / " + (computedSaju.gender === "F" ? "여" : "남"))
+          : "";
+
+        var resp = await sbClient
+          .from("reservations")
+          .insert([{
+            res_date: bkObj.bDate,
+            res_time: bkObj.bTime,
+            service_type: cleanTitle + " (" + activeProduct.salePrice.toLocaleString() + "원)",
+            consult_mode: bkObj.method,
+            client_name: (computedSaju && computedSaju.name) || bkObj.depositor || "의뢰인",
+            client_phone: bkObj.phoneStr || bkObj.kakaoStr || bkObj.emailStr || "-",
+            birth_info: birthSummary,
+            memo: (computedSaju && computedSaju.memo ? computedSaju.memo + " / " : "") + "입금자:" + bkObj.depositor + " / 마케팅동의:" + (bkObj.marketingAgree ? "Y" : "N"),
+            track_source: trackSource,
+            status: "pending"
+          }]);
+
+        if (resp.error) {
+          if (resp.error.code === "23505") {
+            await refreshBookedSlotsForDate(bkObj.bDate);
+            return { ok: false, duplicate: true };
+          }
+          return { ok: false, message: resp.error.message };
+        }
+        return { ok: true };
+      }
+
+      async function adminToggleSlotBlock(shouldBlock) {
+        if (!sbClient) return;
+        var bDate = document.getElementById("bookingDate").value;
+        var bTime = document.getElementById("bookingTimeSlot").value;
+        if (!bDate || !bTime) {
+          showToast("마감/해제할 날짜와 시간대를 먼저 선택해 주세요.");
+          return;
+        }
+        if (shouldBlock) {
+          var ins = await sbClient
+            .from("reservations")
+            .insert([{
+              res_date: bDate,
+              res_time: bTime,
+              service_type: "관리자 시간 마감",
+              consult_mode: "내부일정",
+              client_name: "원장님일정",
+              client_phone: "-",
+              status: "blocked"
+            }]);
+          if (ins.error) {
+            showToast(ins.error.code === "23505" ? "이미 예약 또는 마감된 시간입니다." : "마감 실패: " + ins.error.message);
+          } else {
+            showToast(bDate + " " + bTime + " 예약 마감이 등록되었습니다.");
+          }
+        } else {
+          var del = await sbClient
+            .from("reservations")
+            .delete()
+            .eq("res_date", bDate)
+            .eq("res_time", bTime)
+            .eq("status", "blocked");
+          if (del.error) {
+            showToast("해제 실패: " + del.error.message);
+          } else {
+            showToast(bDate + " " + bTime + " 마감이 해제되었습니다.");
+          }
+        }
+        await refreshBookedSlotsForDate(bDate);
+      }
+      /* ========================================================================= */
+
+      function renderPreviewLockResult() {
+        var cfg = validateSajuInputs();
+        if (!cfg) return false;
+        computedSaju = computeSajuData(cfg);
+
+        document.getElementById("prevUserHeadline").textContent =
+          computedSaju.name + "님의 타고난 사주팔자 원국";
+        document.getElementById("goldGaugePct").textContent = computedSaju.luckyPct + "%";
+        document.getElementById("goldGaugeLabel").textContent = activeProduct.gaugeLabel;
+        document.getElementById("goldGaugeDesc").textContent = activeProduct.gaugeDesc;
+        document.getElementById("goldGaugeRing").style.background =
+          "conic-gradient(#F6D88F 0% " + computedSaju.luckyPct + "%, rgba(255,255,255,0.12) " + computedSaju.luckyPct + "% 100%)";
+
+        var pHtml = computedSaju.pillars.map(function (p) {
+          if (!p.sObj) {
+            return '<div class="pillar-col"><div class="pillar-head">' + p.label + '</div><div class="pillar-char el-metal"><span class="hj">?</span><span class="kr">미상</span></div><div class="pillar-char el-metal"><span class="hj">?</span><span class="kr">삼주</span></div></div>';
+          }
+          return '<div class="pillar-col">' +
+            '<div class="pillar-head">' + p.label + '</div>' +
+            '<div class="pillar-ten">' + p.sTen + '</div>' +
+            '<div class="pillar-char ' + p.sObj.cls + '"><span class="hj">' + p.sObj.hj + '</span><span class="kr">' + p.sObj.kr + '</span></div>' +
+            '<div class="pillar-char ' + p.bObj.cls + '"><span class="hj">' + p.bObj.hj + '</span><span class="kr">' + p.bObj.kr + '</span></div>' +
+            '<div class="pillar-ten">' + p.stage + '</div>' +
+            '</div>';
+        }).join("");
+        document.getElementById("prevPillarsGrid").innerHTML = pHtml;
+
+        var dmGeneralMap = {
+          "갑": "큰 나무(甲木)처럼 곧고 추진력이 강하며, 새로운 판을 열고 리더십을 발휘할 때 기운이 살아나는 총운을 지녔습니다.",
+          "을": "유연한 화초(乙木)처럼 적응력과 현실 감각이 뛰어나며, 주변 환경과 사람을 내 편으로 만들며 성장하는 총운입니다.",
+          "병": "태양(丙火)처럼 밝고 열정적이며 표현력이 풍부해, 사람들 앞에 나설수록 명예와 기회가 따르는 총운입니다.",
+          "정": "촛불(丁火)처럼 섬세하고 통찰력이 깊으며, 한 분야에 집중해 전문성을 쌓을 때 큰 성취를 이루는 총운입니다.",
+          "무": "큰 산(戊土)처럼 묵직하고 신뢰감이 두터우며, 중심을 지키고 자산을 모으는 힘이 강한 안정형 총운입니다.",
+          "기": "비옥한 대지(己土)처럼 실속과 포용력이 뛰어나며, 꾸준한 준비 끝에 알찬 결실을 거두는 총운입니다.",
+          "경": "단단한 원석(庚金)처럼 결단력과 의리가 분명하며, 변화를 두려워하지 않고 돌파해 내는 개척형 총운입니다.",
+          "신": "보석(辛金)처럼 예리하고 감각이 세련되어, 디테일과 완성도가 중요한 일에서 두각을 나타내는 총운입니다.",
+          "임": "큰 바다(壬水)처럼 지혜가 깊고 스케일이 크며, 흐름을 읽고 유연하게 움직일 때 재물이 모이는 총운입니다.",
+          "계": "단비(癸水)처럼 직관력과 감수성이 뛰어나며, 상황에 맞는 지혜로운 처세로 길을 여는 총운입니다."
+        };
+        var strongKr = EL_KR[computedSaju.strongEl];
+        var weakKr = EL_KR[computedSaju.weakEl];
+
+        document.getElementById("freeGeneralFortuneText").innerHTML =
+          "<strong>" + computedSaju.name + "</strong>님은 <strong>" + computedSaju.dayMaster.kr + "(" + computedSaju.dayMaster.hj + ") 일간</strong>으로, " +
+          (dmGeneralMap[computedSaju.dayMaster.kr] || "") +
+          " 전체 사주에서는 <strong>" + strongKr + "</strong> 기운이 중심을 잡고 있어 이를 잘 다스리는 것이 평생 운의 핵심입니다.";
+
+        document.getElementById("freeNewYearFortuneText").innerHTML =
+          "올해는 기존에 쌓아온 흐름을 점검하고 새로운 방향을 모색하는 전환의 해입니다. " +
+          "활동 폭이 넓어지면서 문서·이동·인간관계의 변화가 들어오며, 부족한 <strong>" + weakKr + "</strong> 기운을 보완해 움직이면 하반기로 갈수록 실속과 안정감이 높아집니다.";
+
+        var box = document.getElementById("previewLockContainer");
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+        return true;
+      }
+
+      function renderCheckoutBankBox() {
+        var discountAmt = activeProduct.origPrice - activeProduct.salePrice;
+        document.getElementById("ckProductName").textContent = activeProduct.plainTitle || activeProduct.title.replace(/<br\s*\/?>/gi, " ");
+        document.getElementById("ckOrigPrice").textContent = activeProduct.origPrice.toLocaleString() + "원";
+        document.getElementById("ckDiscountAmt").textContent = "-" + discountAmt.toLocaleString() + "원";
+        document.getElementById("ckFinalPrice").textContent = activeProduct.salePrice.toLocaleString() + "원";
+        document.getElementById("ckPaidConfirmText").textContent =
+          "예약 접수 후 안내받을 계좌로 " + activeProduct.salePrice.toLocaleString() + "원 입금 확인 시 최종 확정됨을 확인했습니다.";
+        document.getElementById("ckDepositorName").value = "";
+        document.getElementById("displayVisitAddrLine").textContent = bankConfig.visitAddress;
+
+        if (isAdminMode) {
+          document.getElementById("adminModeNotice").classList.remove("hidden");
+          document.getElementById("adminBlockActions").classList.remove("hidden");
+        }
+        var currentDateVal = document.getElementById("bookingDate").value;
+        if (currentDateVal) refreshBookedSlotsForDate(currentDateVal);
+      }
+
+      function buildSevenChaptersContent() {
+        var s = computedSaju;
+        var chTitles = activeProduct.chapters;
+        var dmKr = s.dayMaster.kr + "(" + s.dayMaster.hj + ")";
+        var strongKr = EL_KR[s.strongEl];
+        var weakKr = EL_KR[s.weakEl];
+
+        var narratives = [
+          {
+            emoji: "🧭",
+            caption: s.name + "님의 타고난 사주팔자 원국과 일간(" + dmKr + ") 구조",
+            text: s.name + "님은 양력 환산 " + s.solarDateStr + ", 출생시 " + s.trueTimeStr + " (" + s.trueJijiStr + ") 기준 <strong>" + dmKr + " 일간</strong>입니다. 본 상담에서는 타고난 원국의 그릇과 대운·세운의 큰 물줄기를 바탕으로 명쾌한 풀이를 진행합니다."
+          },
+          {
+            emoji: "☯️",
+            caption: "오행 균형 분석 · 중심 기운(" + strongKr + ")과 용신 보완(" + weakKr + ")",
+            text: "원국 내에서는 <strong>" + strongKr + "</strong> 기운이 중심을 잡고 있으며, 부족한 <strong>" + weakKr + "</strong> 기운을 채울 때 재물과 인간관계의 물길이 트입니다. 작명·개명이나 진로·사업 방향 설정 시에도 이 용신 오행을 핵심 기준으로 삼습니다."
+          },
+          {
+            emoji: "📅",
+            caption: "2026~2027 대운·세운 변곡점과 실행 타이밍",
+            text: "다가오는 하반기부터 내년 상반기는 원국의 잠재력이 외부 결과물로 드러나는 시기입니다. 문서·계약·이동·관계 정리 중 어떤 선택을 먼저 취해야 손실을 줄이고 실익을 극대화할지 예약 상담에서 월별 흐름으로 짚어드립니다."
+          },
+          {
+            emoji: "🔮",
+            caption: "심층 타로 리딩 연계 핵심 질문 사전 점검",
+            text: (s.memo ? "남겨주신 상담 요청사항(「" + s.memo + "」)을 중심으로 " : "") + "사주의 큰 흐름 위에 현재 시점의 상대방 속마음과 단기 선택의 결과를 타로 배열로 교차 검증하여, 지금 당장 움직여야 할 때와 기다려야 할 때를 명확히 구분해 드립니다."
+          },
+          {
+            emoji: "✍️",
+            caption: "성명학(작명·개명) 음양오행·수리 길흉 체크포인트",
+            text: "이름은 매일 불리며 사주의 부족한 기운을 보완하는 후천적 개운 도구입니다. 현재 사용 중인 성명의 발음오행·수리격·한자 자원오행이 사주 용신과 조화를 이루는지, 혹은 개명·아호(雅號) 보완이 유리한지 상세히 감정해 드립니다."
+          },
+          {
+            emoji: "🌿",
+            caption: "상담 전 준비하시면 좋은 체크리스트",
+            text: "1:1 상담 시간을 더욱 알차게 쓰실 수 있도록 ① 가장 우선순위가 높은 고민 2~3가지, ② 작명/개명 시 선호하는 느낌이나 돌림자 유무, ③ 상대방 생년월일(궁합·재회 상담 시)을 미리 메모해 두시면 더욱 정밀한 답변이 가능합니다."
+          },
+          {
+            emoji: "🏛️",
+            caption: "단경작명연구소 원장 1:1 책임 상담 안내",
+            text: "단경작명연구소는 기계적인 자동 문구가 아닌, 정통 명리학과 성명학, 심층 타로를 결합한 1:1 책임 상담을 원칙으로 합니다. 예약하신 시간에 맞춰 정성껏 준비하여 명쾌한 해법을 전해드리겠습니다."
+          }
+        ];
+
+        return chTitles.map(function (title, idx) {
+          var item = narratives[idx] || narratives[0];
+          return { title: title, emoji: item.emoji, caption: item.caption, text: item.text };
+        });
+      }
+
+      function getBookingSummaryObj() {
+        var methodEl = document.querySelector("input[name='consultMethod']:checked");
+        var method = methodEl ? methodEl.value : "전화 1:1 상담";
+        var bDate = document.getElementById("bookingDate").value || "일정 조율";
+        var bTime = document.getElementById("bookingTimeSlot").value || "시간 조율";
+        var phoneStr = [
+          document.getElementById("phone1").value.trim(),
+          document.getElementById("phone2").value.trim(),
+          document.getElementById("phone3").value.trim()
+        ].filter(Boolean).join("-");
+        var kakaoStr = document.getElementById("inputKakaoId").value.trim();
+        var emailStr = document.getElementById("inputEmailAddr").value.trim();
+        var depositor = document.getElementById("ckDepositorName").value.trim();
+        var bookingNo = "DK-" + String(Date.now()).slice(-6);
+
+        var marketingEl = document.getElementById("chkMarketingAgree");
+        return {
+          bookingNo: bookingNo,
+          method: method,
+          bDate: bDate,
+          bTime: bTime,
+          phoneStr: phoneStr,
+          kakaoStr: kakaoStr,
+          emailStr: emailStr,
+          depositor: depositor,
+          marketingAgree: marketingEl ? marketingEl.checked : false
+        };
+      }
+
+      function buildPlainReportExport() {
+        var s = computedSaju;
+        var bk = getBookingSummaryObj();
+        var chapters = buildSevenChaptersContent();
+        var cleanTitle = activeProduct.plainTitle || activeProduct.title.replace(/<br\s*\/?>/gi, " ");
+        var lines = [
+          "========================================",
+          "[단경작명연구소] 1:1 상담 예약 접수증 (입금확인 대기)",
+          "예약번호: " + bk.bookingNo,
+          "상담상품: " + cleanTitle,
+          "예약일시: " + bk.bDate + " " + bk.bTime + " (" + bk.method + ")",
+          (bk.method.indexOf("방문") !== -1 ? "방문장소: " + bankConfig.visitAddress : ""),
+          "의뢰인: " + s.name + " (" + (s.gender === "F" ? "여성" : "남성") + ")",
+          "연락처: " + (bk.phoneStr || "-") + (bk.kakaoStr ? " / 카톡:" + bk.kakaoStr : ""),
+          "상담료(입금대기): " + activeProduct.salePrice.toLocaleString() + "원 (입금예정자: " + (bk.depositor || s.name) + ") — 계좌 개별 안내 후 입금 확인 시 최종 확정",
+          "양력기준: " + s.solarDateStr + " / 출생시: " + s.trueTimeStr + " (" + s.trueJijiStr + ")",
+          (s.memo ? "상담질문: " + s.memo : ""),
+          "========================================",
+          ""
+        ].filter(function (v) { return v !== ""; });
+
+        chapters.forEach(function (ch) {
+          lines.push("■ " + ch.title);
+          lines.push(ch.text.replace(/<[^>]+>/g, ""));
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function renderFinalStoryReport() {
+        var s = computedSaju;
+        var bk = getBookingSummaryObj();
+        var chapters = buildSevenChaptersContent();
+        var cleanTitle = activeProduct.plainTitle || activeProduct.title.replace(/<br\s*\/?>/gi, " ");
+
+        document.getElementById("receiptBookingNo").textContent = "예약번호 " + bk.bookingNo;
+        document.getElementById("receiptHeadline").textContent = s.name + "님의 1:1 상담 예약이 접수되었습니다 (입금확인 대기)";
+        document.getElementById("receiptRowsContainer").innerHTML =
+          '<div class="receipt-row"><span>상담 프로그램</span><strong>' + cleanTitle + '</strong></div>' +
+          '<div class="receipt-row"><span>예약 상담 일시</span><strong>' + bk.bDate + ' ' + bk.bTime + '</strong></div>' +
+          '<div class="receipt-row"><span>상담 진행 방식</span><strong>' + bk.method + '</strong></div>' +
+          (bk.method.indexOf("방문") !== -1 ? '<div class="receipt-row"><span>방문 상담 주소지</span><strong style="color:#F6D88F; text-align:right; max-width:65%;">' + bankConfig.visitAddress + '</strong></div>' : '') +
+          '<div class="receipt-row"><span>의뢰인 연락처</span><strong>' + (bk.phoneStr || bk.kakaoStr || bk.emailStr || "-") + '</strong></div>' +
+          '<div class="receipt-row"><span>예약 상태</span><strong style="color:#F6D88F;">입금확인 대기 (계좌 개별안내)</strong></div>' +
+          '<div class="receipt-row"><span>예정 상담료</span><strong style="color:#F6D88F;">' + activeProduct.salePrice.toLocaleString() + '원 (' + (bk.depositor || s.name) + ')</strong></div>';
+
+        syncDirectorImages();
+
+        var tocEl = document.getElementById("repTocList");
+        tocEl.innerHTML = chapters.map(function (ch, i) {
+          return '<li data-ch-idx="' + i + '">' + ch.title + '</li>';
+        }).join("");
+        tocEl.querySelectorAll("li").forEach(function (li) {
+          li.addEventListener("click", function () {
+            var target = document.getElementById("chapterBox_" + li.getAttribute("data-ch-idx"));
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        document.getElementById("chaptersResultContainer").innerHTML = chapters.map(function (ch, idx) {
+          return '<article class="chapter-card" id="chapterBox_' + idx + '">' +
+            '<h3 class="chapter-title serif">' + ch.title + '</h3>' +
+            '<div class="chapter-illust">' +
+              '<div style="font-size:28px; margin-bottom:4px;">' + ch.emoji + '</div>' +
+              '<div style="font-size:12px; font-weight:800; color:#6B1D3B;">' + ch.caption + '</div>' +
+            '</div>' +
+            '<p class="chapter-body">' + ch.text + '</p>' +
+          '</article>';
+        }).join("");
+
+        switchView("report");
+        showToast("예약 신청이 접수되었습니다. 원장이 입금 계좌를 개별 안내해 드립니다.");
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        applyAndRecolorDirectorPhoto(DIRECTOR_PROFILE.img, function () {
+          renderProductList();
+        });
+        renderProductList();
+
+        var ySel = document.getElementById("birthYear");
+        ySel.innerHTML = '<option value="" selected>출생년도</option>';
+        for (var yr = 2026; yr >= 1935; yr--) {
+          var optY = document.createElement("option");
+          optY.value = String(yr);
+          optY.textContent = yr + "년";
+          ySel.appendChild(optY);
+        }
+
+        var mSel = document.getElementById("birthMonth");
+        mSel.innerHTML = '<option value="" selected>월</option>';
+        for (var mo = 1; mo <= 12; mo++) {
+          var optM = document.createElement("option");
+          optM.value = String(mo);
+          optM.textContent = mo + "월";
+          mSel.appendChild(optM);
+        }
+
+        var dSel = document.getElementById("birthDay");
+        dSel.innerHTML = '<option value="" selected>일</option>';
+        for (var dy = 1; dy <= 31; dy++) {
+          var optD = document.createElement("option");
+          optD.value = String(dy);
+          optD.textContent = dy + "일";
+          dSel.appendChild(optD);
+        }
+
+        var hSel = document.getElementById("birthHour");
+        hSel.innerHTML = '<option value="" selected>시 선택</option>';
+        for (var hr = 0; hr <= 23; hr++) {
+          var optH = document.createElement("option");
+          optH.value = String(hr);
+          optH.textContent = pad2(hr) + "시";
+          hSel.appendChild(optH);
+        }
+
+        var minSel = document.getElementById("birthMinute");
+        minSel.innerHTML = '<option value="" selected>분 선택</option>';
+        for (var mn = 0; mn <= 59; mn++) {
+          var optMin = document.createElement("option");
+          optMin.value = String(mn);
+          optMin.textContent = pad2(mn) + "분";
+          minSel.appendChild(optMin);
+        }
+
+        var tickerSamples = [
+          "단경작명연구소 · 정통 명리·타로·작명 1:1 사전예약제 운영 중",
+          "부산 서면 쥬디스백화점 신관 1층 오프라인 방문상담 및 비대면 전국 상담",
+          "사주 용신 보완 정통 작명·개명 · 사주×타로 입체 심층 리딩",
+          "원장 1:1 직접 감정 · 사전예약 후 즉시 상담 일정 확정"
+        ];
+        var tickerIdx = 0;
+        setInterval(function () {
+          tickerIdx = (tickerIdx + 1) % tickerSamples.length;
+          document.getElementById("livePurchaseText").textContent = tickerSamples[tickerIdx];
+        }, 4200);
+
+        document.getElementById("reelsDirectorCard").addEventListener("click", function () {
+          openProductDetail("total_consult");
+        });
+
+        document.querySelectorAll("#categoryGrid .cat-item").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#categoryGrid .cat-item").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            activeCat = btn.getAttribute("data-cat") || "all";
+            renderProductList();
+          });
+        });
+
+        var adminTapCount = 0;
+        var adminTapTimer = null;
+        document.getElementById("btnGoHomeLogo").addEventListener("click", function () {
+          switchView("home");
+          adminTapCount += 1;
+          clearTimeout(adminTapTimer);
+          adminTapTimer = setTimeout(function () { adminTapCount = 0; }, 1400);
+          if (adminTapCount >= 5) {
+            adminTapCount = 0;
+            var drawer = document.getElementById("adminSecretDrawer");
+            if (drawer) {
+              drawer.classList.toggle("hidden");
+              if (!drawer.classList.contains("hidden")) {
+                drawer.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("🔓 운영자 전용 홍보 문구 복사창이 열렸습니다.");
+              } else {
+                showToast("🔒 운영자 전용 창을 숨겼습니다.");
+              }
+            }
+          }
+        });
+
+        document.getElementById("btnOpenCheckModalTop").addEventListener("click", openReservationCheckModal);
+        document.getElementById("btnOpenCheckModalSub").addEventListener("click", openReservationCheckModal);
+        document.getElementById("btnCloseCheckModalX").addEventListener("click", function () {
+          document.getElementById("reservationCheckModal").classList.add("hidden");
+        });
+        document.getElementById("btnRunReservationLookup").addEventListener("click", lookupClientReservations);
+        document.getElementById("btnAdminLookupAll").addEventListener("click", lookupAllReservationsForAdmin);
+        document.getElementById("lookupClientPhone").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            lookupClientReservations();
+          }
+        });
+
+        var btnHideAdmin = document.getElementById("btnHideAdminDrawer");
+        if (btnHideAdmin) {
+          btnHideAdmin.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("adminSecretDrawer").classList.add("hidden");
+            showToast("🔒 운영자 전용 창을 숨겼습니다.");
+          });
+        }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+        });
+
+        function getPromoCopyText(type) {
+          var appUrl = window.location.href.split("#")[0];
+          if (type === "reels") {
+            return "지금 내 인생의 전환점, 사주와 타로·이름에 답이 있습니다!\n\n막힌 운의 흐름부터 상대방의 속마음, 평생 복을 부르는 좋은 이름까지 단경작명연구소 원장이 직접 명쾌하게 풀어드립니다.\n\n👇 댓글에 '단경' 남겨주시면 무료 내 사주팔자 미리보기 & 1:1 상담 예약 링크를 바로 보내드립니다.\n\n#단경작명연구소 #사주상담 #타로상담 #작명개명 #신생아작명 #운세상담";
+          } else if (type === "threads") {
+            return "[단경작명연구소] 사주 · 타로 · 정통 작명 1:1 상담 예약관\n\n생년월일시만 입력하면 내 사주팔자 원국과 올해 개운 지수를 무료로 미리 확인하고, 원장 직강 1:1 상담 일정을 바로 예약하실 수 있습니다.\n\n👉 무료 사주 미리보기 & 상담 예약: " + appUrl;
+          }
+          return "🏛️ 단경작명연구소 · 정통 사주 · 심층 타로 · 신생아작명/개명\n📅 무료 사주 미리보기 & 1:1 상담 예약 바로가기 👇\n" + appUrl;
+        }
+
+        function showPromoPreview(type) {
+          var labelMap = {
+            reels: "👁️ 미리보기: ① 릴스·숏츠 캡션 + 댓글 트리거",
+            threads: "👁️ 미리보기: ② 스레드 게시물 + 상담 예약 링크",
+            bio: "👁️ 미리보기: ③ 인스타 프로필 소개(바이오) + 링크"
+          };
+          document.getElementById("adminPreviewLabel").textContent = labelMap[type] || labelMap.threads;
+          document.getElementById("adminPreviewTextarea").value = getPromoCopyText(type);
+        }
+
+        showPromoPreview("threads");
+
+        document.querySelectorAll("[data-preview-type]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var type = btn.getAttribute("data-preview-type");
+            showPromoPreview(type);
+            showToast("선택하신 홍보 문구를 아래 미리보기 창에 띄웠습니다.");
+          });
+        });
+
+        document.querySelectorAll("[data-copy-type]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var type = btn.getAttribute("data-copy-type");
+            showPromoPreview(type);
+            copyTextSafe(document.getElementById("adminPreviewTextarea").value, "홍보 문구가 클립보드에 복사되었습니다.");
+          });
+        });
+
+        document.getElementById("btnCopyPreviewBox").addEventListener("click", function () {
+          var currentTxt = document.getElementById("adminPreviewTextarea").value;
+          copyTextSafe(currentTxt, "미리보기 창의 문구가 복사되었습니다.");
+        });
+
+        function updateLiveSolar() {
+          var yVal = document.getElementById("birthYear").value;
+          var mVal = document.getElementById("birthMonth").value;
+          var dVal = document.getElementById("birthDay").value;
+          var timeUnknown = document.getElementById("timeUnknown").checked;
+          var hVal = document.getElementById("birthHour").value;
+          var minVal = document.getElementById("birthMinute").value;
+
+          if (!yVal || !mVal || !dVal || (!timeUnknown && (hVal === "" || minVal === ""))) {
+            document.getElementById("liveSolarText").textContent = "생년월일시를 선택하시면 사주 원국 기초 분석이 준비됩니다.";
+            return;
+          }
+
+          var genderEl = document.querySelector("input[name='gender']:checked");
+          var cfg = {
+            name: document.getElementById("userName").value,
+            gender: genderEl ? genderEl.value : "F",
+            memo: document.getElementById("consultMemo").value,
+            calType: document.querySelector("input[name='calendarType']:checked").value,
+            year: parseInt(yVal, 10),
+            month: parseInt(mVal, 10),
+            day: parseInt(dVal, 10),
+            timeUnknown: timeUnknown,
+            hour: timeUnknown ? 12 : parseInt(hVal, 10),
+            minute: timeUnknown ? 0 : parseInt(minVal, 10)
+          };
+          var res = computeSajuData(cfg);
+          document.getElementById("liveSolarText").textContent =
+            "확인된 출생 기준: 양력 " + res.solarDateStr + " · " + res.trueTimeStr + " (" + res.trueJijiStr + ")";
+        }
+
+        document.querySelectorAll(".seg-group").forEach(function (grp) {
+          grp.addEventListener("change", function () {
+            grp.querySelectorAll(".seg-btn").forEach(function (lbl) {
+              var r = lbl.querySelector("input");
+              if (r && r.checked) lbl.classList.add("active");
+              else lbl.classList.remove("active");
+            });
+            var mChecked = document.querySelector("input[name='consultMethod']:checked");
+            var addrBox = document.getElementById("visitAddressBox");
+            if (addrBox && mChecked) {
+              if (mChecked.value.indexOf("방문") !== -1) addrBox.classList.remove("hidden");
+              else addrBox.classList.add("hidden");
+            }
+            updateLiveSolar();
+          });
+        });
+
+        ["birthYear", "birthMonth", "birthDay", "birthHour", "birthMinute", "timeUnknown"].forEach(function (id) {
+          document.getElementById(id).addEventListener("change", updateLiveSolar);
+        });
+        updateLiveSolar();
+
+        document.getElementById("bookingDate").addEventListener("change", function (e) {
+          refreshBookedSlotsForDate(e.target.value);
+        });
+
+        document.getElementById("btnAdminBlockSlot").addEventListener("click", function () {
+          adminToggleSlotBlock(true);
+        });
+        document.getElementById("btnAdminUnblockSlot").addEventListener("click", function () {
+          adminToggleSlotBlock(false);
+        });
+
+        document.getElementById("sajuInputForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (renderPreviewLockResult()) {
+            showToast("내 사주팔자 원국이 산출되었습니다. 아래 버튼으로 상담 일정을 예약하세요.");
+          }
+        });
+
+        document.getElementById("btnScrollToPreview").addEventListener("click", function () {
+          renderPreviewLockResult();
+        });
+
+        document.getElementById("btnProceedCheckout").addEventListener("click", function () {
+          if (!computedSaju) {
+            if (!renderPreviewLockResult()) return;
+          }
+          renderCheckoutBankBox();
+          switchView("checkout");
+        });
+
+        document.getElementById("btnLockCardGoConsult").addEventListener("click", function () {
+          if (!computedSaju) {
+            if (!renderPreviewLockResult()) return;
+          }
+          renderCheckoutBankBox();
+          switchView("checkout");
+        });
+
+
+
+        var btnPrivacyToggle = document.getElementById("btnTogglePrivacyDetail");
+        if (btnPrivacyToggle) {
+          btnPrivacyToggle.addEventListener("click", function () {
+            var box = document.getElementById("privacyDetailBox");
+            box.classList.toggle("hidden");
+            btnPrivacyToggle.textContent = box.classList.contains("hidden") ? "내용보기" : "접기";
+          });
+        }
+
+        document.getElementById("btnCopyVisitAddr").addEventListener("click", function () {
+          copyTextSafe(bankConfig.visitAddress, "단경작명연구소 주소지가 복사되었습니다.");
+        });
+        document.getElementById("btnToggleEditAddr").addEventListener("click", function () {
+          var panel = document.getElementById("addrEditPanel");
+          panel.classList.toggle("hidden");
+          document.getElementById("editVisitAddrInput").value = bankConfig.visitAddress;
+        });
+        document.getElementById("btnSaveVisitAddr").addEventListener("click", function () {
+          var newAddr = document.getElementById("editVisitAddrInput").value.trim();
+          if (!newAddr) {
+            showToast("단경작명연구소 방문 주소를 입력해 주세요.");
+            return;
+          }
+          bankConfig.visitAddress = newAddr;
+          try { localStorage.setItem("dankyeong_addr_cfg_v4", JSON.stringify(bankConfig)); } catch (e) {}
+          document.getElementById("displayVisitAddrLine").textContent = bankConfig.visitAddress;
+          document.getElementById("addrEditPanel").classList.add("hidden");
+          showToast("연구소 방문 주소지가 저장되었습니다.");
+        });
+
+        document.getElementById("btnStartAnalyzeReport").addEventListener("click", async function () {
+          var bDate = document.getElementById("bookingDate").value;
+          var bTime = document.getElementById("bookingTimeSlot").value;
+          var p2 = document.getElementById("phone2").value.trim();
+          var p3 = document.getElementById("phone3").value.trim();
+          var kakao = document.getElementById("inputKakaoId").value.trim();
+          var email = document.getElementById("inputEmailAddr").value.trim();
+          var depositor = document.getElementById("ckDepositorName").value.trim();
+          var paid = document.getElementById("chkPaidConfirm").checked;
+          var privacyAgreed = document.getElementById("chkPrivacyAgree").checked;
+
+          if (!bDate || !bTime) {
+            showToast("상담 희망 날짜와 시간대를 선택해 주세요.");
+            return;
+          }
+          if ((!p2 || !p3) && !kakao && !email) {
+            showToast("예약 안내를 받으실 휴대폰 번호 또는 카카오톡 ID를 입력해 주세요.");
+            return;
+          }
+          if (!depositor && computedSaju && computedSaju.name) {
+            depositor = computedSaju.name;
+            document.getElementById("ckDepositorName").value = depositor;
+          }
+          if (!paid) {
+            showToast("입금 확인 후 최종 확정 안내 체크박스를 선택해 주세요.");
+            return;
+          }
+          if (!privacyAgreed) {
+            showToast("[필수] 개인정보 수집·이용 및 해외 클라우드 처리 위탁에 동의해 주세요.");
+            return;
+          }
+
+          var bkObj = getBookingSummaryObj();
+          var saveRes = await saveReservationToSupabase(bkObj);
+          if (!saveRes.ok) {
+            if (saveRes.duplicate) {
+              showToast("방금 마감된 시간입니다. 다른 시간대를 선택해 주세요.");
+            } else {
+              showToast("예약 저장 중 오류가 발생했습니다: " + (saveRes.message || ""));
+            }
+            return;
+          }
+
+          var overlay = document.getElementById("analyzingOverlay");
+          var fill = document.getElementById("analyzeProgressFill");
+          var pctText = document.getElementById("analyzeProgressPct");
+          overlay.classList.remove("hidden");
+          fill.style.width = "17%";
+          pctText.textContent = "17%";
+
+          var steps = [42, 71, 92, 100];
+          var idx = 0;
+          var timer = setInterval(function () {
+            if (idx < steps.length) {
+              var val = steps[idx++];
+              fill.style.width = val + "%";
+              pctText.textContent = val + "%";
+            } else {
+              clearInterval(timer);
+              setTimeout(function () {
+                overlay.classList.add("hidden");
+                renderFinalStoryReport();
+              }, 260);
+            }
+          }, 320);
+        });
+
+        document.getElementById("btnSendKakaoNow").addEventListener("click", function () {
+          if (!computedSaju) return;
+          copyTextSafe(buildPlainReportExport(), "예약 접수증이 복사되었습니다! 카카오톡 상담창에 직접 붙여넣기 후 [전송]을 눌러주세요.");
+        });
+
+        document.getElementById("btnSendSmsNow").addEventListener("click", function () {
+          if (!computedSaju) return;
+          var bk = getBookingSummaryObj();
+          var targetPhone = bk.phoneStr.replace(/[^0-9]/g, "");
+          var smsBody = encodeURIComponent(buildPlainReportExport());
+          var sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+          window.location.href = "sms:" + targetPhone + sep + "body=" + smsBody;
+          showToast("문자(SMS) 앱을 열었습니다. 열린 화면에서 직접 [전송] 버튼을 눌러주세요!");
+        });
+
+        document.getElementById("btnExportPdf").addEventListener("click", function () {
+          if (!computedSaju) return;
+          window.print();
+        });
+
+        document.getElementById("btnSendEmailNow").addEventListener("click", function () {
+          if (!computedSaju) return;
+          var email = document.getElementById("inputEmailAddr").value.trim();
+          var subj = encodeURIComponent("[단경작명연구소] " + computedSaju.name + "님 1:1 상담 예약 접수증");
+          var body = encodeURIComponent(buildPlainReportExport());
+          window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + subj + "&body=" + body;
+          showToast("이메일 앱을 열었습니다. 열린 화면에서 직접 [보내기] 버튼을 눌러주세요!");
+        });
+
+        window.addEventListener("beforeunload", function () {
+          computedSaju = null;
+        });
+
+        document.getElementById("btnPwaInstall").addEventListener("click", function () {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+            return;
+          }
+          document.getElementById("pwaModal").classList.remove("hidden");
+        });
+        document.getElementById("btnClosePwaModal").addEventListener("click", function () {
+          document.getElementById("pwaModal").classList.add("hidden");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
