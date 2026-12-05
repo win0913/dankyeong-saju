@@ -1473,6 +1473,7 @@
       /* ================= [Supabase 연동 설정 · 단경 사주 프로젝트] ================= */
       var SUPABASE_URL = "https://pkguwluynflgmukqokbe.supabase.co";
       var SUPABASE_ANON_KEY = "sb_publishable_Q-9FlxT8Mlo4hn8FwLuipw_B8-_kmt3";
+      var GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx666gaTrkbn264Nr9B9zFvoH_ZYf9sXdGyYemJcTS27tmziFHturXsbWatRsCw6KY/exec"; // Google Apps Script 웹앱 배포 URL (https://script.google.com/macros/s/.../exec) 입력 시 예약 즉시 이메일+캘린더 자동 등록
       var ADMIN_SECRET = "dk1968"; // ?admin=dk1968 접속 시 시간 마감/해제 관리 모드 활성
 
       var sbClient = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
@@ -2171,35 +2172,64 @@
         }
       }
 
+      function notifyGoogleAppsScript(payload) {
+        if (!GAS_WEBHOOK_URL) return;
+        try {
+          fetch(GAS_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
       async function saveReservationToSupabase(bkObj) {
-        if (!sbClient) return { ok: true };
         var cleanTitle = activeProduct.plainTitle || activeProduct.title.replace(/<br\s*\/?>/gi, " ");
         var birthSummary = computedSaju
           ? (computedSaju.solarDateStr + " / " + computedSaju.trueTimeStr + " (" + computedSaju.trueJijiStr + ") / " + (computedSaju.gender === "F" ? "여" : "남"))
           : "";
+        var rowPayload = {
+          booking_no: bkObj.bookingNo,
+          res_date: bkObj.bDate,
+          res_time: bkObj.bTime,
+          service_type: cleanTitle + " (" + activeProduct.salePrice.toLocaleString() + "원)",
+          consult_mode: bkObj.method,
+          client_name: (computedSaju && computedSaju.name) || bkObj.depositor || "의뢰인",
+          client_phone: bkObj.phoneStr || bkObj.kakaoStr || bkObj.emailStr || "-",
+          client_kakao: bkObj.kakaoStr || "",
+          client_email: bkObj.emailStr || "",
+          birth_info: birthSummary,
+          memo: (computedSaju && computedSaju.memo ? computedSaju.memo + " / " : "") + "입금자:" + bkObj.depositor + " / 마케팅동의:" + (bkObj.marketingAgree ? "Y" : "N"),
+          track_source: trackSource,
+          status: "pending"
+        };
 
-        var resp = await sbClient
-          .from("reservations")
-          .insert([{
-            res_date: bkObj.bDate,
-            res_time: bkObj.bTime,
-            service_type: cleanTitle + " (" + activeProduct.salePrice.toLocaleString() + "원)",
-            consult_mode: bkObj.method,
-            client_name: (computedSaju && computedSaju.name) || bkObj.depositor || "의뢰인",
-            client_phone: bkObj.phoneStr || bkObj.kakaoStr || bkObj.emailStr || "-",
-            birth_info: birthSummary,
-            memo: (computedSaju && computedSaju.memo ? computedSaju.memo + " / " : "") + "입금자:" + bkObj.depositor + " / 마케팅동의:" + (bkObj.marketingAgree ? "Y" : "N"),
-            track_source: trackSource,
-            status: "pending"
-          }]);
-
-        if (resp.error) {
-          if (resp.error.code === "23505") {
-            await refreshBookedSlotsForDate(bkObj.bDate);
-            return { ok: false, duplicate: true };
+        if (sbClient) {
+          var dbInsertRow = {
+            res_date: rowPayload.res_date,
+            res_time: rowPayload.res_time,
+            service_type: rowPayload.service_type,
+            consult_mode: rowPayload.consult_mode,
+            client_name: rowPayload.client_name,
+            client_phone: rowPayload.client_phone,
+            birth_info: rowPayload.birth_info,
+            memo: rowPayload.memo,
+            track_source: rowPayload.track_source,
+            status: rowPayload.status
+          };
+          var resp = await sbClient.from("reservations").insert([dbInsertRow]);
+          if (resp.error) {
+            if (resp.error.code === "23505") {
+              await refreshBookedSlotsForDate(bkObj.bDate);
+              return { ok: false, duplicate: true };
+            }
+            return { ok: false, message: resp.error.message };
           }
-          return { ok: false, message: resp.error.message };
         }
+
+        notifyGoogleAppsScript(rowPayload);
         return { ok: true };
       }
 
